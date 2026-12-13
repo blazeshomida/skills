@@ -1,21 +1,21 @@
 ---
 name: software-design
-description: Design or review software architecture, module boundaries, public APIs, domain models, semantic naming, cohesion, coupling, and abstractions. Use for meaningful structural changes, API naming or responsibility decisions, not routine syntax edits, visual design, or general formatting.
+description: Design or review software architecture, module boundaries, public APIs, domain models, semantic naming, cohesion, coupling, and abstractions. Use for meaningful structural changes, developer-facing interface usability, API naming or responsibility decisions, not routine syntax edits, visual design, or general formatting.
 ---
 
 # Software design
 
-Optimize for understandable change, not the number of modules or patterns.
+Design software as a product for its consumers and maintainers. Optimize for understandable use and change, not the number of modules or patterns.
 
 ## Workflow
 
 1. Identify the domain, actual change request, public contracts, consumers, ownership, and constraints. Read exports, dependencies, tests, and nearby implementations before proposing a structure.
 2. Identify decisions likely to change together and knowledge that leaks across boundaries. Compare at least the existing structure and a simpler plausible alternative for consequential changes.
 3. Prefer cohesive vertical organization when a capability changes together. Keep implementation, types, and tests near their owner where practical. Do not move files merely to create a vertical tree; assess coupling and dependency direction separately.
-4. Define the smallest useful public surface. Keep internal representations private. Make caller-visible behavior, units, absence, mutation, I/O, cost, and compatibility explicit in types, names, and contracts.
+4. Define the smallest useful public surface. For consequential developer-facing interfaces, sketch representative calling code before implementation, including common use, genuine advanced needs and likely misuse. Use [developer-experience guidance](references/developer-experience.md) to evaluate discoverability, feedback and consumer friction without weakening correctness or compatibility. Keep internal representations private; make caller-visible behavior, units, absence, mutation, I/O and cost explicit.
 5. Use [naming guidance](references/naming.md) for domain vocabulary and API decisions. Use [design guidance](references/design.md) for decomposition and abstraction tradeoffs.
 6. Preserve existing supported behavior unless an authorized contract change is intended. Prefer small behavior-preserving steps with focused tests. Do not introduce a shared abstraction solely because two sites look alike.
-7. Review against concrete scenarios: where does a change land, what else must change, what can callers misuse, what behavior is exposed, and how will it be verified?
+7. Review against concrete scenarios: where does a change land, what else must change, what can callers misuse, what behavior is exposed, can consumers discover and correctly use the interface, and how will it be verified?
 
 ## Boundaries
 
