@@ -2,16 +2,16 @@
 
 ## Naming and modules
 
-- Use snake_case for parameters, methods and modules, PascalCase for types/classes and UPPER_SNAKE_CASE for constants and enum members. Preserve established abbreviations and compatibility names.
+- Use `snake_case` for parameters, methods and modules, `PascalCase` for types/classes and `UPPER_SNAKE_CASE` for constants and enum members. Preserve established abbreviations and compatibility names.
 - A leading underscore signals a non-public name; it is not access control. Double-leading underscores implement name mangling in classes; use defined dunder protocols only for their actual semantics.
-- Prefer ordinary modules until a package has genuine organizational needs. Keep imports first, avoid wildcard imports, cycles and import-time work. Use deliberate public re-exports and __all__ where useful; do not treat __all__ as privacy or security enforcement.
+- Prefer ordinary modules until a package has genuine organizational needs. Keep imports first, avoid wildcard imports, cycles and import-time work. Use deliberate public re-exports and `__all__` where useful; do not treat `__all__` as privacy or security enforcement.
 - Separate persistence, parsing, presentation and computation when responsibilities differ. Use standard protocols such as iteration, length and containment when the semantics genuinely fit.
 
 ## Types and runtime boundaries
 
-Public parameters and returns should be annotated; preserve project strictness and use named types for consequential domain distinctions. For read-only collection access prefer a suitable abstraction such as Sequence, Mapping or Iterable, according to what is required. These constrain the interface, not necessarily the mutability of the underlying object. Use Protocol and generics for actual interoperability and type relationships; runtime-checkable protocols do not establish all signature or domain guarantees.
+Public parameters and returns should be annotated; preserve project strictness and use named types for consequential domain distinctions. For read-only collection access prefer a suitable abstraction such as `Sequence`, `Mapping` or `Iterable`, according to what is required. These constrain the interface, not necessarily the mutability of the underlying `object`. Use `Protocol` and generics for actual interoperability and type relationships; `runtime-checkable` protocols do not establish all signature or domain guarantees.
 
-Annotations and typing.cast do not validate values. Prefer actual checks and validated construction. A user-defined type guard must be truthful for the type it claims, and checked facts can become invalid across mutation, callbacks or concurrent work. NewType is a static distinction rather than runtime domain validation. Do not introduce Any or ignore diagnostics to hide a wrong model. Contain untyped dependency values and establish checked boundaries.
+Annotations and `typing.cast` do not validate values. Prefer actual checks and validated construction. A user-defined type guard must be truthful for the type it claims, and checked facts can become invalid across mutation, callbacks or concurrent work. `NewType` is a static distinction rather than runtime domain validation. Do not introduce `Any` or ignore diagnostics to hide a wrong model. Contain untyped dependency values and establish checked boundaries.
 
 ```python
 def parse_port(value: object) -> int:
@@ -20,11 +20,11 @@ def parse_port(value: object) -> int:
     return value
 ```
 
-Illustrative legacy example; exact type check deliberately rejects bool and int subclasses. When subclasses should be permitted, explicitly account for bool before accepting integers. Verify actual checker narrowing and runtime behavior.
+Illustrative legacy example; exact type check deliberately rejects `bool` and int subclasses. When subclasses should be permitted, explicitly account for `bool` before accepting integers. Verify actual checker narrowing and runtime behavior.
 
 ## State and computation
 
-Prefer functions for transformations. Use a dataclass when named record semantics are useful; use frozen instances where appropriate, but freezing does not make nested objects immutable. Use field(default_factory=...) for per-instance mutable defaults and avoid shared mutable function defaults. Use enums for closed domain states where they help. A class or protocol is not required for every operation.
+Prefer functions for transformations. Use a dataclass when named record semantics are useful; use frozen instances where appropriate, but freezing does not make nested objects immutable. Use `field(default_factory=...)` for per-instance mutable defaults and avoid shared mutable function defaults. Use enums for closed domain states where they help. A class or protocol is not required for every operation.
 
 Use keyword-only arguments when positional options obscure meaning. Keep mutation visible; validate state transitions and preserve prior state on rejection when promised. Prefer comprehensions for direct transformations and loops for branching, mutation or multiple effects. Use generators for genuinely lazy work; distinguish iterable from single-pass iterator and disclose costly materialization. Prefer established numerical routines when they meet the required precision, missing-data and ordering contract. Measure performance before claiming an optimization.
 
