@@ -1,12 +1,15 @@
 """Validate the repository's packaged skills without executing their code."""
 
+import argparse
 import sys
 from collections.abc import Iterator
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import strictyaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
+from skills_ref import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,7 +35,12 @@ def check_references(skill: Path) -> list[str]:
         if not document.resolve().is_relative_to(root):
             errors.append(f"{document}: Markdown file escapes skill directory")
             continue
-        for destination in destinations(parser.parse(document.read_text(encoding="utf-8"))):
+        try:
+            content = document.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{document}: cannot read Markdown: {error}")
+            continue
+        for destination in destinations(parser.parse(content)):
             try:
                 url = urlsplit(destination)
             except ValueError:
@@ -49,15 +57,38 @@ def check_references(skill: Path) -> list[str]:
     return errors
 
 
+def check_optional_metadata(entry: Path) -> list[str]:
+    """Fill optional-field gaps in the pinned upstream validator after it passes.
+
+    Inspect raw YAML: upstream read_properties coerces nested metadata to strings.
+    Keep naming, required fields, YAML acceptance, and length limits upstream.
+    """
+    fields = strictyaml.load(entry.read_text(encoding="utf-8").split("---", 2)[1])
+    errors: list[str] = []
+    for name in ("license", "allowed-tools", "compatibility"):
+        if name in fields:
+            value: object = fields[name].data
+            if not isinstance(value, str):
+                errors.append(f"Field '{name}' must be a string")
+            elif name == "compatibility" and not value.strip():
+                errors.append("Field 'compatibility' must be non-empty")
+    if "metadata" in fields:
+        metadata: object = fields["metadata"].data
+        if not isinstance(metadata, dict) or not all(
+            isinstance(key, str) and isinstance(value, str)
+            for key, value in metadata.items()
+        ):
+            errors.append("Field 'metadata' must map strings to strings")
+    return errors
+
+
 def discover_skills(directory: Path) -> list[Path]:
     """Require each immediate child directory to be a packaged skill."""
-    return sorted(path for path in directory.iterdir() if path.is_dir())
+    return sorted(path for path in directory.iterdir() if path.is_dir() or path.is_symlink())
 
 
 def validate_collection(directory: Path) -> list[str]:
     """Run upstream metadata checks plus repository-specific checks."""
-    from skills_ref import validate
-
     if not directory.is_dir():
         return [f"{directory}: missing skills directory"]
     skills = discover_skills(directory)
@@ -68,20 +99,32 @@ def validate_collection(directory: Path) -> list[str]:
         if skill.is_symlink():
             errors.append(f"{skill}: skill directory must not be a symlink")
             continue
-        if not (skill / "SKILL.md").is_file():
+        if (
+            "SKILL.md" not in {path.name for path in skill.iterdir()}
+            or not (skill / "SKILL.md").is_file()
+        ):
             errors.append(f"{skill}: missing exact-case SKILL.md")
             continue
         if any(path.is_symlink() for path in skill.rglob("*")):
             errors.append(f"{skill}: symlinks are not portable skill resources")
             continue
-        errors.extend(f"{skill}: {error}" for error in validate(skill))
+        try:
+            metadata_errors = validate(skill)
+            if not metadata_errors:
+                metadata_errors = check_optional_metadata(skill / "SKILL.md")
+            errors.extend(f"{skill}: {error}" for error in metadata_errors)
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{skill}: cannot read SKILL.md: {error}")
         errors.extend(check_references(skill))
     return errors
 
 
 def main() -> int:
     """Return nonzero on validation failure."""
-    errors = validate_collection(ROOT / "skills")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path, nargs="?", default=ROOT / "skills")
+    args = parser.parse_args()
+    errors = validate_collection(args.directory)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
