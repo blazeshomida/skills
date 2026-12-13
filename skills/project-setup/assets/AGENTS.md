@@ -1,12 +1,12 @@
 # Agent instructions
 
-<!-- Adapt this template. Replace every placeholder; remove irrelevant sections. Verify skill discovery and commands in the target host. Do not replace existing authoritative instructions before migration acceptance. -->
+<!-- Adapt this template. Replace every placeholder; remove irrelevant sections. Verify pinned reference access or optional native discovery, and commands in the target host. Do not replace existing authoritative instructions before migration acceptance. -->
 
 ## Project and boundaries
 
 <!-- Describe purpose, supported runtime/platform, important public boundaries, workspace ownership, sensitive data, and generated files. -->
 
-Use existing project configuration and scoped instructions. Reusable engineering guidance belongs in applicable Agent Skills. Identify installed skills and their actual discovery locations in this repository's environment; load relevant guidance when available. Keep any required legacy references until migration is accepted. If a skill or network is unavailable, follow these local essentials and report gaps.
+Use existing project configuration and scoped instructions. Reusable engineering guidance belongs in applicable Agent Skills. For chat assistants, read relevant `SKILL.md` files and pertinent references through GitHub at the reviewed revision. Native installation is optional; if used, verify actual discovery and resource loading in the target host. Record the source pin and applicable skills here. Keep any required legacy references until migration is accepted. If a skill or network is unavailable, follow these local essentials and report gaps.
 
 ## Commands
 
