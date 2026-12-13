@@ -30,7 +30,7 @@ Stable releases are a sensible starting preference for new projects when they me
 
 For an intentional early adoption, record why the stable alternative does not fit, exact tested resolution in config/lock, consequential risk, verification, known upstream constraints and a fallback or migration path appropriate to the cost of change. A maintained beta can be preferable to an abandoned stable release. Do not make every dependency require a standalone decision document; record material exceptions near their owning config or setup guidance.
 
-Do not downgrade, replace, stabilize or broadly upgrade an existing stack merely because a version contains a prerelease identifier or a newer stable version exists. Verify the actual reason for the pin; if undocumented, distinguish observed configuration from inferred intent. Investigate security or correctness defects separately. A maturity exception never waives security, runtime validation, licensing, or applicable review gates.
+Do not downgrade, replace, stabilize or broadly upgrade an existing stack merely because a version contains a prerelease identifier or a newer stable version exists. Verify the actual reason for the pin; if undocumented, distinguish observed configuration from inferred intent. Investigate security or correctness defects separately. A maturity exception never waives security, runtime validation, licensing, or applicable review gates. Dependency maturity and the consumer's own public API stability are separate: using a beta dependency does not automatically make the project's public surface unstable or reduce its release compatibility obligations.
 
 ## Supply-chain boundaries
 
