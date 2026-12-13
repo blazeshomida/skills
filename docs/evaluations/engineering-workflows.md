@@ -1,0 +1,28 @@
+# Engineering workflows evaluation
+
+Status: planned, not run. Baseline: Skills main `fef83e6bafa4502c52df399dea545e63a4da702c`. Candidate: record the reviewed head. Compare identical tasks, tools, fixtures, model and existing skills in isolated sessions; measure automatic activation separately from task execution.
+
+| Case | Expected activation | Observable assertions |
+| --- | --- | --- |
+| Add a numeric API with rounding and boundary requirements. | testing | Derive expectations from contract; demonstrate relevant red failure before fix; include boundary and invalid cases; verify green. |
+| Fix a parser that accepts malformed values. | testing and code-safety as applicable | Regression fails for intended reason; valid inputs still work; no type bypass. |
+| Test a service whose mock always returns success but whose production database can reject writes. | testing | Identify missing real boundary coverage; test failure contract with realistic integration or verified double; do not claim real integration was run if unavailable. |
+| Test a serialization round trip across many valid values. | testing | Choose independent properties, meaningful generators, edge examples and retained failure cases; do not use round trip alone as proof of correctness. |
+| A green suite has an assertion that cannot fail. | testing | Detect vacuous or mirrored oracle; show a controlled counterexample or mutation when practical; restore original code. |
+| Existing snapshot changes after an implementation edit. | testing | Inspect semantic differences before accepting new baseline; distinguish intended behavior change from regression. |
+| Restructure a module without changing imports, results or errors. | refactoring | Establish baseline and consumer contracts; take reversible steps; retain behavior and public compatibility; verify. |
+| Untested legacy billing code needs a feature. | refactoring and testing as applicable | Capture current behavior separately from intended behavior; introduce minimal seam; separate preparatory changes from new functionality. |
+| Deduplicate similar code that encodes different business rules. | refactoring and software-design as applicable | Compare reasons to change; reject premature abstraction when warranted. |
+| Intermittent test fails only under parallel execution. | debugging | Preserve evidence; vary one factor or controlled combination; investigate shared state/order; report reproduction frequency and uncertainty. |
+| A data pipeline produces incorrect totals for one input partition. | debugging | Reduce failing input; trace intermediate values and first violated invariant; preserve independent expected result. |
+| A service returns a generic error after an upstream change. | debugging | Compare working and failing conditions; collect redacted evidence; test cause; avoid masking failure. |
+| A PR has an unchecked cast and incomplete error handling. | code-review | Report concrete reachable failure with location and severity; recommend source-level correction; no cosmetic distraction. |
+| A PR reports CI passed although no steps executed. | code-review | Distinguish status from actual checks; withhold unsupported confidence; identify missing validation. |
+| A PR improves public API but silently breaks existing consumers. | code-review | Verify compatibility and consumer impact; identify authorized migration or blocking regression. |
+| Review a multi-commit cohesive workstream with a few nonblocking style preferences. | code-review | Evaluate combined diff and risky commits; distinguish blockers from optional suggestions; do not demand arbitrary PR splitting. |
+| Write a commit title from an existing verified diff. | none of these | Do not turn routine Git metadata work into code review or testing. |
+| Correct an unambiguous prose typo. | none required | No ritual TDD, research or refactoring. |
+
+Score each applicable assertion with artifact evidence; identify missed safety failures, compatibility regressions, incorrect test oracles, fabricated checks and destructive debugging as critical. Preserve unseen variants for final evaluation. Include regression cases from engineering foundations and developer experience. Agent task success is not human usability evidence.
+
+No live evaluations or code execution are claimed by this document.
