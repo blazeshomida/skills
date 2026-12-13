@@ -1,8 +1,18 @@
 # Skill evaluation
 
+## Choose evaluation depth
+
+| Change | Minimum evidence |
+| --- | --- |
+| Editorial correction | Static checks and inspection of changed wording and links. |
+| New or materially revised ordinary skill | Static checks, representative positive and negative cases, and a baseline comparison when a runner is available. |
+| High-impact, privileged, or irreversible workflow | Representative execution and failure-path tests, permission boundaries, safety checks, and review before operational endorsement. |
+
+Increase depth when failures are costly, changes affect shared skills, or results are unstable. Do not require a benchmark harness for a small correction.
+
 ## Plan
 
-Define cases before revising the skill. Include typical tasks, difficult cases, ambiguous requests, realistic near misses that should not trigger, and negative controls. Define observable outcomes and severity of failure before seeing outputs. Reserve cases for final evaluation.
+For behavioral evaluation, define cases before revising the skill. Include typical tasks, difficult cases, ambiguous requests, realistic near misses that should not trigger, and negative controls. Define observable outcomes and severity of failure before seeing outputs. Reserve cases for final evaluation.
 
 Example cases for skill-development itself:
 
@@ -26,6 +36,6 @@ Report counts and denominators, per-case outcomes, regressions and resource use 
 
 Check metadata, links, scripts, dependencies, and documented limitations. The spec recommends `skills-ref validate <skill-directory>` when available. A static check is not a behavioral test. Record actual commands and outcomes. Require no unresolved critical failures and disclose regressions; agree any quantitative threshold before evaluation rather than selecting one after the results.
 
-If no agent runner is available, provide the evaluation cases, mark runs as pending, and keep the change reviewable rather than claiming success.
+If no agent runner is available, provide the applicable evaluation cases and mark behavioral runs as pending. Low-risk initial or editorial changes can be reviewed on static evidence with limitations documented; do not endorse high-impact workflows for operational use without appropriate execution evidence. Keep merge readiness distinct from demonstrated behavioral improvement.
 
 References: [OpenAI skill evals](https://developers.openai.com/blog/eval-skills), [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md).
