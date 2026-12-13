@@ -1,0 +1,15 @@
+[project]
+name = "skills-validation"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "skills-ref",
+    "markdown-it-py==4.3.0",
+    "strictyaml>=1.7.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+skills-ref = { git = "https://github.com/agentskills/agentskills.git", rev = "83021e2be457a9b6679148719c1f6074f0ad975e", subdirectory = "skills-ref" }

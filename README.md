@@ -10,17 +10,22 @@ This repository is under development. Existing standards from the legacy standar
 
 ## Structural validation
 
-Validation uses the [Agent Skills reference library](https://github.com/agentskills/agentskills/tree/main/skills-ref) for metadata and naming, plus repository-specific portability checks. Every immediate child directory under `skills/` must contain an exact-case `SKILL.md`; symlinked skill directories and resources are rejected.
+Validation reuses the [Agent Skills reference library](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref) for frontmatter parsing, required fields, naming, and length limits. Narrow supplemental checks cover optional field types and empty compatibility values that this upstream revision does not validate. StrictYAML is already required by upstream; no second YAML parser is installed. The reference library is Apache-2.0 licensed; the Markdown parser is MIT licensed.
 
-Use Python 3.13 (CI) or a compatible Python 3.11+ environment with Git available. From the repository root:
+Repository policy additionally requires a nonempty collection, an exact-case `SKILL.md` in every immediate child directory of `skills/`, no symlinks, readable UTF-8 Markdown, and existing local link targets contained within each skill. These packaging policies go beyond the specification. Ordinary files directly under `skills/` are ignored.
+
+Use [uv](https://docs.astral.sh/uv/) 0.11.23 and Git. Python 3.11+ is supported; CI runs Python 3.11 and 3.13. From the repository root:
 
 ```bash
-uv run --no-project --with-requirements requirements-validation.txt python -m unittest discover -s tests -v
-uv run --no-project --with-requirements requirements-validation.txt python scripts/validate_skills.py
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python scripts/validate_skills.py
 ```
 
-The first installation requires access to GitHub and the Python package index. Direct validation dependencies are pinned; transitive dependencies are not yet locked. GitHub Actions runs both commands (using pip-installed dependencies) for pull requests and pushes to `main`.
+The validator optionally accepts a collection directory: `uv run --locked python scripts/validate_skills.py /path/to/skills`. Invalid collections print diagnostics to stderr and return a nonzero status.
 
-The local link checker parses CommonMark links and images in Markdown documents, resolves relative paths from the containing document, and rejects missing or out-of-skill targets. It ignores code examples, external URLs and fragment-only links. References from `SKILL.md` therefore resolve from the skill root.
+The first installation requires GitHub and the Python package index. `pyproject.toml` and `uv.lock` pin the upstream commit and resolve all runtime dependencies for both local use and CI. This small Python tooling project reuses upstream directly; it needs no application build or additional test framework. To deliberately update dependencies, edit the upstream revision or constraints as needed, run `uv lock --upgrade`, review the lockfile, and repeat the checks above.
 
-This is a structural gate, not a security audit or behavioral evaluation. It does not check remote links, anchor existence, raw HTML links, bare paths in prose or code, arbitrary script syntax, dependency completeness inside skills, or host-specific runtime compatibility. Skill code is not executed by the validator.
+The local checker parses CommonMark links and images, including reference links, in `*.md` documents. It resolves percent-encoded relative paths from the containing document and ignores code examples, external URLs, and fragment-only links. Links from `SKILL.md` resolve from the skill root. Nested documents use normal Markdown relative-path semantics. This does not enforce the specification's guidance to keep reference chains shallow.
+
+This is a structural gate, not a security audit or behavioral evaluation. It does not check remote links, anchor existence, raw HTML links, bare paths in prose or code, script syntax, dependency completeness inside skills, instruction quality, or host runtime compatibility. Upstream YAML acceptance and name normalization remain authoritative; this is not a complete independent specification conformance checker. Path casing beyond the entrypoint depends on the filesystem; Linux CI is authoritative for case-sensitive link resolution. Skill code is not executed.

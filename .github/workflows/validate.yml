@@ -13,16 +13,20 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
-          python-version: "3.13"
+          version: "0.11.23"
+          python-version: ${{ matrix.python }}
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-validation.txt
+        run: uv sync --locked
       - name: Run regression tests
-        run: python -m unittest discover -s tests -v
+        run: uv run --locked python -m unittest discover -s tests -v
       - name: Validate skill collection
-        run: python scripts/validate_skills.py
+        run: uv run --locked python scripts/validate_skills.py
