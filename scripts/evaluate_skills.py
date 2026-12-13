@@ -56,8 +56,8 @@ def validate_suite(suite: dict) -> dict:
     return cases
 
 
-def fingerprint(suite: dict) -> str:
-    content = json.dumps(suite, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+def fingerprint(value: dict) -> str:
+    content = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -80,8 +80,9 @@ def make_plan(suite: dict, ids: list, repeats: int, settings: dict) -> dict:
             for arm in arms:
                 jobs.append({"case_id": key, "arm": arm, "repeat": repeat,
                              "mode": case["mode"], "prompt": case["prompt"]})
-    return {"schema": 1, "suite_sha256": fingerprint(suite), "selected": ids,
-            "repeats": repeats, "settings": settings, "jobs": jobs, "results": []}
+    plan = {"schema": 1, "suite_sha256": fingerprint(suite), "selected": list(ids),
+            "repeats": repeats, "settings": dict(settings), "jobs": jobs}
+    return {**plan, "plan_sha256": fingerprint(plan)}
 
 
 def trial_key(row: dict) -> tuple:
@@ -91,18 +92,18 @@ def trial_key(row: dict) -> tuple:
     return row["case_id"], row["arm"], row["repeat"]
 
 
-def summarize(suite: dict, run: dict) -> dict:
+def summarize(suite: dict, plan: dict, results: list) -> dict:
     cases = validate_suite(suite)
-    require(isinstance(run, dict), "Invalid run")
-    expected = make_plan(suite, run.get("selected"), run.get("repeats"), run.get("settings"))
-    require({key: value for key, value in run.items() if key != "results"}
-            == {key: value for key, value in expected.items() if key != "results"},
-            "Plan or suite does not match")
-    require(isinstance(run.get("results"), list), "Missing result list")
+    require(isinstance(plan, dict), "Invalid plan")
+    expected = make_plan(suite, plan.get("selected"), plan.get("repeats"), plan.get("settings"))
+    require(plan == expected, "Original plan or suite does not match")
+    require(isinstance(results, list), "Invalid result list")
     jobs = {trial_key(job): job for job in expected["jobs"]}
     records = {}
-    for row in run["results"]:
+    for row in results:
         key = trial_key(row)
+        require(row.get("plan_sha256") == expected["plan_sha256"],
+                f"Result belongs to a different plan: {key}")
         require(key in jobs and key not in records, f"Duplicate or unplanned result: {key}")
         records[key] = row
     outcomes = Counter()
@@ -122,7 +123,7 @@ def summarize(suite: dict, run: dict) -> dict:
             status = row.get("status")
             require(status in ("completed", "blocked", "error") and nonempty(row.get("evidence")),
                     f"Invalid result or missing evidence: {key}")
-            common = {"case_id", "arm", "repeat", "status", "evidence"}
+            common = {"plan_sha256", "case_id", "arm", "repeat", "status", "evidence"}
             payload = {"observed" if case["mode"] == "activation" else "checks"} if status == "completed" else set()
             require(set(row) == common | payload, f"Unexpected or missing result fields: {key}")
             state = status
@@ -165,7 +166,8 @@ def summarize(suite: dict, run: dict) -> dict:
         else:
             pairs["tied" if before == after else "improved" if after == "pass" else "regressed"] += 1
     tp, fp, fn = activation["tp"], activation["fp"], activation["fn"]
-    return {"suite_sha256": expected["suite_sha256"], "settings": expected["settings"],
+    return {"suite_sha256": expected["suite_sha256"], "plan_sha256": expected["plan_sha256"],
+            "settings": expected["settings"],
             "planned_trials": len(jobs), "recorded_trials": len(records), "outcomes": dict(outcomes),
             "activation": {**activation, "precision": tp / (tp + fp) if tp + fp else None,
                            "recall": tp / (tp + fn) if tp + fn else None},
@@ -181,7 +183,7 @@ def unique_object(pairs: list) -> dict:
     return result
 
 
-def load(path: Path) -> dict:
+def load(path: Path) -> object:
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
 
 
@@ -198,7 +200,8 @@ def main() -> int:
     for name in SETTINGS:
         plan.add_argument("--" + name.replace("_", "-"), required=True)
     report = commands.add_parser("report")
-    report.add_argument("run", type=Path)
+    report.add_argument("plan", type=Path)
+    report.add_argument("results", type=Path)
     args = parser.parse_args()
     try:
         suite = load(args.suite)
@@ -209,7 +212,7 @@ def main() -> int:
             ids = args.case or [key for key, case in cases.items() if case["skill"] == args.skill]
             output = make_plan(suite, ids, args.repeats, {name: getattr(args, name) for name in SETTINGS})
         else:
-            output = summarize(suite, load(args.run))
+            output = summarize(suite, load(args.plan), load(args.results))
         print(json.dumps(output, indent=2, ensure_ascii=False))
         return 0
     except (ValueError, OSError, UnicodeError) as error:
