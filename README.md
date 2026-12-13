@@ -36,3 +36,13 @@ The first installation requires GitHub and the Python package index. `pyproject.
 The local checker parses CommonMark links and images, including reference links, in `*.md` documents. It resolves percent-encoded relative paths from the containing document and ignores code examples, external URLs, and fragment-only links. Links from `SKILL.md` resolve from the skill root. Nested documents use normal Markdown relative-path semantics. This does not enforce the specification's guidance to keep reference chains shallow.
 
 This is a structural gate, not a security audit or behavioral evaluation. It does not check remote links, anchor existence, raw HTML links, bare paths in prose or code, script syntax, dependency completeness inside skills, instruction quality, or host runtime compatibility. Upstream YAML acceptance and name normalization remain authoritative; this is not a complete independent specification conformance checker. Path casing beyond the entrypoint depends on the filesystem; Linux CI is authoritative for case-sensitive link resolution. Skill code is not executed.
+
+## Behavioral evaluation
+
+Use the [evaluation pilot](docs/evaluations/README.md) to select cases, prepare isolated sessions and record evidence against predefined expectations. The offline planner and reporter use only Python's standard library; the existing regression-test command covers their synthetic fixtures. They do not invoke paid agents, grade outputs automatically or establish that a skill improves behavior.
+
+```bash
+uv run --locked python scripts/evaluate_skills.py list
+```
+
+The existing domain evaluation documents remain the coverage backlog. Expand the structured suite selectively after validating the pilot; keep structural checks, deterministic fixtures and behavioral results distinct.
