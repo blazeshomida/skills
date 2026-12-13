@@ -6,7 +6,14 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 
 ## Status
 
-This repository is under development. Existing standards from the legacy standards will be audited and migrated incrementally.
+This repository is under development. Existing standards from the legacy standards are being audited and migrated incrementally.
+
+- [Repository instructions](AGENTS.md)
+- Migration plan and acceptance gates
+- Migration decisions and ownership
+- Migration manifest
+
+Unmigrated standards remain owned by legacy standards. The manifest tracks authority transitions and consumer readiness.
 
 ## Structural validation
 
