@@ -14,4 +14,4 @@ Make the model reflect the real domain. Fix incorrect types at their source rath
 5. Use type-only imports/exports where appropriate and deliberate public type exports. Use `satisfies` to check conformance without replacing the expression's inferred type with the target type; inspect contextual inference where precision matters.
 6. Consult [type modeling](references/modeling.md) and [compiler settings](references/compiler.md). Verify accepted and rejected examples with the actual checker and runtime tests where applicable.
 
-Use javascript for runtime semantics, code-safety for proof obligations, software-design for API design and code-documentation for JSDoc. Do not weaken project checks or install new tools to avoid correcting a model. Report the actual verification and `any` unresolved type limitation.
+Use javascript for runtime semantics, code-safety for proof obligations, software-design for API design and code-documentation for JSDoc. Do not weaken project checks or install new tools to avoid correcting a model. Report the actual verification and any unresolved type limitation.
