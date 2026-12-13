@@ -9,7 +9,7 @@
 
 ## Types and runtime boundaries
 
-Public parameters and returns should be annotated; preserve project strictness and use named types for consequential domain distinctions. For read-only collection access prefer a suitable abstraction such as `Sequence`, `Mapping` or `Iterable`, according to what is required. These constrain the interface, not necessarily the mutability of the underlying `object`. Use `Protocol` and generics for actual interoperability and type relationships; `runtime-checkable` protocols do not establish all signature or domain guarantees.
+Public parameters and returns should be annotated; preserve project strictness and use named types for consequential domain distinctions. For read-only collection access prefer a suitable abstraction such as `Sequence`, `Mapping` or `Iterable`, according to what is required. These constrain the interface, not necessarily the mutability of the underlying object. Use `Protocol` and generics for actual interoperability and type relationships; `runtime-checkable` protocols do not establish all signature or domain guarantees.
 
 Annotations and `typing.cast` do not validate values. Prefer actual checks and validated construction. A user-defined type guard must be truthful for the type it claims, and checked facts can become invalid across mutation, callbacks or concurrent work. `NewType` is a static distinction rather than runtime domain validation. Do not introduce `Any` or ignore diagnostics to hide a wrong model. Contain untyped dependency values and establish checked boundaries.
 
@@ -20,7 +20,7 @@ def parse_port(value: object) -> int:
     return value
 ```
 
-Illustrative legacy example; exact type check deliberately rejects `bool` and int subclasses. When subclasses should be permitted, explicitly account for `bool` before accepting integers. Verify actual checker narrowing and runtime behavior.
+Illustrative legacy example; exact type check deliberately rejects `bool` and `int` subclasses. When subclasses should be permitted, explicitly account for `bool` before accepting integers. Verify actual checker narrowing and runtime behavior.
 
 ## State and computation
 
