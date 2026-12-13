@@ -6,7 +6,7 @@ Inspect the installed compiler, inherited TSConfig, build pipeline and supported
 | --- | --- |
 | `strict` | Enables the `strict` family of checks; exact membership can vary by compiler release. |
 | `exactOptionalPropertyTypes` | Makes assigning `undefined` to an optional property distinct from omitting it unless `undefined` is allowed by the declared type. Reads may still be `undefined`. |
-| `noUncheckedIndexedAccess` | Adds possible `undefined` for unchecked indexed reads, including arrays and `unknown` index-signature keys. |
+| `noUncheckedIndexedAccess` | Adds possible `undefined` for unchecked indexed reads, including arrays and undeclared index-signature keys. |
 | `noImplicitOverride` | Requires explicit override markers in applicable subclass overrides. |
 | `noPropertyAccessFromIndexSignature` | Requires indexed syntax for properties known only from an index signature. |
 | `noFallthroughCasesInSwitch` | Diagnoses nonempty fallthrough cases. |
