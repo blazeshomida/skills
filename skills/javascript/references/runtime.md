@@ -4,13 +4,13 @@
 
 - Use the project's established casing; use concise local names and meaningful qualifiers when units, roles or sources differ.
 - Prefer named exports for reusable library APIs. Default exports are reasonable for a single primary capability or required framework entrypoint. Keep re-exports deliberate and import supported dependency paths rather than undocumented internals.
-- Keep imports first and the main exported behavior easy to `find`. Place helpers and constants near their owners. Avoid cyclic dependencies and hidden I/O, registration or global mutation at import time, except explicit entrypoints.
+- Keep imports first and the main exported behavior easy to find. Place helpers and constants near their owners. Avoid cyclic dependencies and hidden I/O, registration or global mutation at import time, except explicit entrypoints.
 - Where a barrel is appropriate, the legacy project preference is `mod.ts` in Deno and `index.ts` or `index.js` in other ecosystems. These are naming conventions, not required runtime entrypoint names. Check actual package exports and resolution. Underscore-prefixed private modules are a project convention, not language-enforced privacy.
 - Use straightforward functions for independent transformations; separate validation, persistence, formatting and domain computation when responsibilities differ. Prefer an options object for multiple optional parameters. Use data-last curried helpers only when composition is a real goal; direct calls remain the default for ordinary app code.
 
 ## Absence and failure
 
-By project convention, `undefined` represents an omitted optional value and `null` an intentional domain absence when the contract distinguishes them. External protocols can use different conventions. Prefer `??` only when both null and undefined should trigger a default. Optional chaining is not validation. Preserve valid zero, false and empty-string inputs. Catch only errors you can handle or translate; use cause/context when supported and avoid exposing secrets.
+By project convention, `undefined` represents an omitted optional value and `null` an intentional domain absence when the contract distinguishes them. External protocols can use different conventions. Prefer `??` only when both `null` and `undefined` should trigger a default. Optional chaining is not validation. Preserve valid zero, false and empty-string inputs. Catch only errors you can handle or translate; use cause/context when supported and avoid exposing secrets.
 
 ## Iteration and data
 
@@ -23,7 +23,7 @@ By project convention, `undefined` represents an omitted optional value and `nul
 | Accumulate a meaningful value | `reduce` or direct loop |
 | Branch, await, mutate or perform multiple effects | `for...of` |
 
-Use arrays for ordered collections and objects for named fields; use tuples only when position has a stable contract. Prefer direct loops over chains that obscure effects. Sparse arrays have method-specific behavior: do not assume `every` method visits holes identically. Object/array spread is shallow; copying a collection does not isolate nested objects. Methods such as `sort`, `reverse` and `splice` mutate; choose non-mutating alternatives only where supported or copy before mutation. A `const` binding does not freeze its object.
+Use arrays for ordered collections and objects for named fields; use tuples only when position has a stable contract. Prefer direct loops over chains that obscure effects. Sparse arrays have method-specific behavior: do not assume every method visits holes identically. Object/array spread is shallow; copying a collection does not isolate nested objects. Methods such as `sort`, `reverse` and `splice` mutate; choose non-mutating alternatives only where supported or copy before mutation. A `const` binding does not freeze its object.
 
 Check numerical validity, rounding, units and range where consequential. Number arithmetic is floating-point, not exact decimal arithmetic; safe integer bounds matter. Do not select `BigInt`, scaled integers or decimal libraries without checking the domain's precision and serialization requirements.
 
@@ -38,7 +38,7 @@ for (const row of rows) {
 }
 ```
 
-This alone does not enforce an interval-based rate limit; use the project's actual limiter when needed. Avoid `async forEach` callbacks for work that must be awaited. Use `try/finally` or the project's supported resource-management mechanism for cleanup. Document deliberate detached work and ensure its failure is handled.
+This alone does not enforce an interval-based rate limit; use the project's actual limiter when needed. Avoid `forEach` with async callbacks for work that must be awaited. Use `try/finally` or the project's supported resource-management mechanism for cleanup. Document deliberate detached work and ensure its failure is handled.
 
 ## Sources and provenance
 
