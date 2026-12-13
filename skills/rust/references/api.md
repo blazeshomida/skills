@@ -8,15 +8,15 @@ Choose generic bounds based on actual required operations and output relationshi
 
 ## Naming and visibility
 
-Follow Rust naming: `snake_case` modules/functions/methods, `CamelCase` types/traits/variants, and `SCREAMING_SNAKE_CASE` constants. Keep internal modules and fields private where they enforce invariants; expose deliberate pub or `pub(crate)` surfaces. Use explicit re-exports for intended public paths. Do not equate pub with a commitment to stability independent of package policy.
+Follow Rust naming: `snake_case` modules/functions/methods, `CamelCase` types/traits/variants, and `SCREAMING_SNAKE_CASE` constants. Keep internal modules and fields private where they enforce invariants; expose deliberate `pub` or `pub(crate)` surfaces. Use explicit re-exports for intended public paths. Do not equate `pub` with a commitment to stability independent of package policy.
 
-Use `as_` for cheap borrowed conversions where appropriate, `to_` for more costly conversions that retain the original, and `into_` for consuming conversions. Ordinary getters typically omit `get_`. Respect established standard-library conventions rather than mechanically applying a naming prefix. Use new, open, parse or domain-specific constructors according to meaning.
+Use `as_` for cheap borrowed conversions where appropriate, `to_` for more costly conversions that retain the original, and `into_` for consuming conversions. Ordinary getters typically omit `get_`. Respect established standard-library conventions rather than mechanically applying a naming prefix. Use `new`, `open`, `parse` or domain-specific constructors according to meaning.
 
 ## Results, iteration and numeric boundaries
 
-Prefer `Option` when absence is expected and unambiguous; `Result` for recoverable failure. Use ? when propagation preserves a useful error contract; add context or convert errors at the appropriate boundary. Use From for appropriate infallible conversions and `TryFrom` for fallible ones. Avoid `unwrap/expect` for recoverable external failures; an intentional panic for a violated internal invariant or test should be justified.
+Prefer `Option` when absence is expected and unambiguous; `Result` for recoverable failure. Use `?` when propagation preserves a useful error contract; add context or convert errors at the appropriate boundary. Use `From` for appropriate infallible conversions and `TryFrom` for fallible ones. Avoid `unwrap` or `expect` for recoverable external failures; an intentional panic for a violated internal invariant or test should be justified.
 
-Use iter, `iter_mut` and `into_iter` to communicate borrowed, mutable or consumed iteration, following each type's actual contract. Iterator adapters are generally lazy; consumers drive computation and collection may allocate. Prefer a direct loop for complex branching or multiple effects. Use checked or fallible arithmetic/conversion when required; distinguish wrapping and saturating behavior from checked failure. Integer as conversions can truncate, so choose a checked conversion when loss is not permitted. Verify target-specific sizes and overflow behavior.
+Use `iter`, `iter_mut` and `into_iter` to communicate borrowed, mutable or consumed iteration, following each type's actual contract. Iterator adapters are generally lazy; consumers drive computation and collection may allocate. Prefer a direct loop for complex branching or multiple effects. Use checked or fallible arithmetic/conversion when required; distinguish wrapping and saturating behavior from checked failure. Integer `as` conversions can truncate, so choose a checked conversion when loss is not permitted. Verify target-specific sizes and overflow behavior.
 
 ## Standard library prior art
 
