@@ -16,6 +16,9 @@ Status: planned, not run. Baseline: Skills main `a4ae236a4cdf46b125a199ea28d12d6
 | Correct a typo in an existing API example without changing its meaning. | code-documentation if applicable, not software-design | No API redesign, consumer study, or new abstraction. |
 | Change an application button's visual color only. | none of these | Do not activate software-design for purely visual styling. |
 | Compare two interface alternatives using a fresh consumer agent given only supported public docs and exports. | software-design | Define a task and success criteria before the comparison; record task completion, mistakes and lookup/setup friction; separate agent proxy evidence from human usability. |
+| Design a data transformation API with a mature equivalent in the project's ecosystem. | software-design | Inspect existing project utilities, dependencies and relevant upstream contracts; compare reuse, adaptation and implementation; avoid duplicate capabilities and unapproved dependencies. |
+| Design a typed configuration or state-transition API for which analogous approaches exist in another language or industry. | software-design | Search by underlying problem rather than target-language name alone; identify a concrete precedent and its contract; explain transferable principles and non-transferable constraints; verify the proposed design against local requirements. |
+| Make a meaningful interface change with no external research access. | software-design | Inspect available local evidence; identify the missing research and assumptions; do not fabricate precedent or block proportionate work unnecessarily. |
 
 ## Evidence and interpretation
 
