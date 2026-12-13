@@ -13,6 +13,7 @@ This repository is under development. Existing standards from the legacy standar
 - Migration plan and acceptance gates
 - Migration decisions and ownership
 - Migration manifest
+- Latest migration verification and dependency modernization
 
 Unmigrated standards remain owned by legacy standards. The manifest tracks authority transitions and consumer readiness.
 
@@ -22,7 +23,7 @@ Validation reuses the [Agent Skills reference library](https://github.com/agents
 
 Repository policy additionally requires a nonempty collection, an exact-case `SKILL.md` in every immediate child directory of `skills/`, no symlinks, readable UTF-8 Markdown, and existing local link targets contained within each skill. These packaging policies go beyond the specification. Ordinary files directly under `skills/` are ignored.
 
-Use [uv](https://docs.astral.sh/uv/) 0.11.23 and Git. Python 3.11+ is supported; CI runs Python 3.11 and 3.13. From the repository root:
+Use [uv](https://docs.astral.sh/uv/) 0.13.15 and Git. Python 3.11+ is supported; CI runs Python 3.11 and 3.13. From the repository root:
 
 ```bash
 uv sync --locked
