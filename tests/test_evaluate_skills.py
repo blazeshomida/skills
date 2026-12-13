@@ -2,8 +2,9 @@
 
 import copy
 import unittest
+from pathlib import Path
 
-from scripts.evaluate_skills import make_plan, summarize, validate_suite
+from scripts.evaluate_skills import load, make_plan, summarize, validate_suite
 
 
 SUITE = {
@@ -67,6 +68,13 @@ def checks(truth: str, scope: str) -> dict:
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_shipped_suite(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        suite = load(root / "evaluations" / "pilot.json")
+        cases = validate_suite(suite)
+        run = make_plan(suite, list(cases), 1, SETTINGS)
+        self.assertEqual(summarize(suite, run)["outcomes"], {"missing": len(run["jobs"])})
+
     def test_plan_separates_activation_from_paired_tasks(self) -> None:
         run = plan("trigger", "task", repeats=2)
         self.assertEqual(len(run["jobs"]), 6)
