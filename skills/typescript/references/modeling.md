@@ -13,13 +13,13 @@ type ImportResult =
   | { ok: false; reason: "invalid_row"; row: number };
 ```
 
-Illustrative; not compiled here. Avoid optional fields that permit invalid combinations. Use a const object plus a derived union when an enum-like runtime mapping is useful; literal unions suffice when no runtime mapping is needed. This is a project preference, not a ban on enums or a language guarantee that an object is immutable.
+Illustrative; not compiled here. Avoid optional fields that permit invalid combinations. Use a `const` object plus a derived union when an enum-like runtime mapping is useful; literal unions suffice when no runtime mapping is needed. This is a project preference, not a ban on enums or a language guarantee that an object is immutable.
 
 ## Boundaries and assertions
 
-Accept unknown for untrusted inputs, then validate every relevant field and domain condition. A generic JSON parser cannot prove the caller's chosen type; a type predicate or assertion function can be unsound. Build a checked value from verified inputs or use the project's validated schema mechanism. Avoid any in authored domain code. If a third-party declaration exposes any, contain it as unknown immediately instead of propagating it or casting it to the intended type.
+Accept `unknown` for untrusted inputs, then validate every relevant field and domain condition. A generic JSON parser cannot prove the caller's chosen type; a type predicate or assertion function can be unsound. Build a checked value from verified inputs or use the project's validated schema mechanism. Avoid `any` in authored domain code. If a third-party declaration exposes `any`, contain it as `unknown` immediately instead of propagating it or casting it to the intended type.
 
-Do not use non-null assertions, double assertions, ts-ignore, or weakening compiler flags to compensate for missing proof. When an exceptional assertion is genuinely unavoidable under the shared code-safety policy, localize and document the established invariant; verify its validity through mutation and aliasing. Prefer source-type corrections and checks. A targeted expect-error in a negative type test is not a license to suppress a production error; verify it fails for the intended reason.
+Do not use non-null assertions, double assertions, `ts-ignore`, or weakening compiler flags to compensate for missing proof. When an exceptional assertion is genuinely unavoidable under the shared code-safety policy, localize and document the established invariant; verify its validity through mutation and aliasing. Prefer source-type corrections and checks. A targeted `expect-error` in a negative type test is not a license to suppress a production error; verify it fails for the intended reason.
 
 ## Inference and generics
 
@@ -31,9 +31,9 @@ function first<T>(values: readonly T[]): T | undefined {
 }
 ```
 
-Readonly constrains operations through a typed reference; it does not make aliased runtime data immutable. A narrowed mutable property may change after a callback or external effect; preserve checked facts locally when needed. Distinguish optional properties from required properties permitting undefined. Match index access and absence to the actual compiler settings.
+Readonly constrains operations through a typed reference; it does not make aliased runtime data immutable. A narrowed mutable property may change after a callback or external effect; preserve checked facts locally when needed. Distinguish optional properties from required properties permitting `undefined`. Match index access and absence to the actual compiler settings.
 
-Use satisfies for conformance checking and useful inferred types. It is not runtime validation or a blanket guarantee that every literal remains literal; contextual typing and widening still matter. Add const assertions when a literal contract warrants their readonly type effects; they do not freeze runtime data.
+Use `satisfies` for conformance checking and useful inferred types. It is not runtime validation or a blanket guarantee that every literal remains literal; contextual typing and widening still matter. Add `const` assertions when a literal contract warrants their `readonly` type effects; they do not freeze runtime data.
 
 ## Sources and provenance
 
