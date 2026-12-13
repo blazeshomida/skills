@@ -39,7 +39,7 @@ Do not treat maturity as a universal eligibility gate. A supported project may i
 
 ## UI preference boundary
 
-The legacy legacy standards specifies shadcn preset `bIkeymI` (case sensitive) and describes Luma/zinc/Tabler. Inspected React starter and an application default-branch component configs declare `base-luma`, zinc and Tabler. Earlier design work described a neutral/Vega/Lucide baseline. Do not infer a preset's actual decoded values from its name, overwrite generated tokens or reconcile visual choices in infrastructure work. Preserve existing project UI configuration; confirm the intended generated preset and visual preferences in the design workstream before adopting a new default. No visual skill is required to maintain existing compatible build settings.
+Project setup owns capability and dependency choices, not visual tokens or component behavior. Use the available visual-design skill for new-product visual preferences, web-ui for preset application and component implementation, interaction-design for behavior, and accessibility for applicable requirements. Preserve the actual project configuration and local instructions. If a design skill is unavailable, do not guess preset attributes or migrate an existing theme; use verified project components and request or document material design decisions. The branch-specific preset observations and unresolved decoding check are recorded in the migration manifest. No visual skill is required to maintain existing compatible build settings.
 
 ## Research basis
 
