@@ -8,6 +8,7 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 
 This repository is under development. Existing standards from the legacy standards are being audited and migrated incrementally.
 
+- [Use the skills and browse the catalog](docs/usage.md)
 - [Repository instructions](AGENTS.md)
 - Migration plan and acceptance gates
 - Migration decisions and ownership
