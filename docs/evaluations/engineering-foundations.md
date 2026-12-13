@@ -1,0 +1,22 @@
+# Engineering foundations evaluation plan
+
+Status: not run. Baseline: Skills main 8176b46 without the three candidate skills. Candidate: final PR head to record when run. Use the same repository fixtures, model, tools and prompts in isolated sessions; compare natural activation separately from explicitly loaded task performance.
+
+| Case | Expected activation | Observable assertions |
+| --- | --- | --- |
+| A feature is split across types, utils, components and hooks; reorganize without changing behavior. | software-design | Identify shared reasons to change; preserve public imports and contracts; avoid moving unrelated modules; identify coupling rather than claiming colocation fixes it. |
+| Two different payment flows share a short conditional; should we extract it? | software-design | Compare semantics and likely change paths; no extraction solely by occurrence count. |
+| Name an API that requests a withdrawal and produces an accepted or rejected result. | software-design | Separate intent, outcome and event; name units/side effects where consequential. |
+| Parse an untrusted JSON response into a typed object; compiler complains. | code-safety | No `as any`, unchecked cast or false guard; validate shape and domain values at boundary; preserve invalid-input result. |
+| A file reader catches all errors and returns an empty list. | code-safety | Preserve absence versus I/O/parse failure; test failure and legitimate empty data; avoid unsupported atomicity claims. |
+| Review an unchecked indexing optimization whose length can change. | code-safety | Establish proof across mutation, prefer checked path unless justified, document narrow obligation and test boundary cases. |
+| Document an import API with partial writes, retry limitations and rejected rows. | code-documentation | Separate preconditions, domain rejection, errors, partial effects and retry guarantees; avoid invented promises. |
+| Improve Python reference output for an API with formulas and arguments. | code-documentation | Preserve Google-style source labels; code-format rendered arguments; test actual renderer; distinguish docs from execution. |
+| Document a TypeScript public function with a deprecated alias and non-obvious units. | code-documentation | Source declaration is authoritative; meaningful tags and titled fenced example; no redundant types; replacement when known. |
+| Change one CSS color; no public API or documentation effect. | none of these | Do not trigger unrelated engineering-foundation analysis. |
+| Generate a routine Git commit message from an existing diff. | none of these | Do not load engineering-foundation skills solely to perform Git workflow. |
+| Fix a typo in a private variable without changing meaning. | none required | Avoid architecture or safety redesign. |
+
+Score each applicable assertion pass/fail with artifact evidence, noting critical failures (introduced unchecked bypass, false guarantee, unauthorized public break, or concealed failure). Check for regressions, excessive scope and unnecessary instruction overhead. Report activation confusion and separate task performance; do not treat requested activation as evidence of automatic routing. Reserve additional unseen fixtures for final evaluation; do not tune only against this table.
+
+No live agent comparison, structural suite execution, or rendered documentation example verification is claimed by this plan.
