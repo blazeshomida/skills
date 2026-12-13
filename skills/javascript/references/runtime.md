@@ -4,7 +4,7 @@
 
 - Use the project's established casing; use concise local names and meaningful qualifiers when units, roles or sources differ.
 - Prefer named exports for reusable library APIs. Default exports are reasonable for a single primary capability or required framework entrypoint. Keep re-exports deliberate and import supported dependency paths rather than undocumented internals.
-- Keep imports first and the main exported behavior easy to find. Place helpers and constants near their owners. Avoid cyclic dependencies and hidden I/O, registration or global mutation at import time, except explicit entrypoints.
+- Keep imports first and the main exported behavior easy to `find`. Place helpers and constants near their owners. Avoid cyclic dependencies and hidden I/O, registration or global mutation at import time, except explicit entrypoints.
 - Where a barrel is appropriate, the legacy project preference is `mod.ts` in Deno and `index.ts` or `index.js` in other ecosystems. These are naming conventions, not required runtime entrypoint names. Check actual package exports and resolution. Underscore-prefixed private modules are a project convention, not language-enforced privacy.
 - Use straightforward functions for independent transformations; separate validation, persistence, formatting and domain computation when responsibilities differ. Prefer an options object for multiple optional parameters. Use data-last curried helpers only when composition is a real goal; direct calls remain the default for ordinary app code.
 
@@ -16,20 +16,20 @@ By project convention, `undefined` represents an omitted optional value and `nul
 
 | Intent | Prefer |
 | --- | --- |
-| Transform elements | map |
-| Select matching elements | filter |
-| Find first matching element | find |
-| Test any/all | some / every |
-| Accumulate a meaningful value | reduce or direct loop |
-| Branch, await, mutate or perform multiple effects | for...of |
+| Transform elements | `map` |
+| Select matching elements | `filter` |
+| Find first matching element | `find` |
+| Test any/all | `some` / `every` |
+| Accumulate a meaningful value | `reduce` or direct loop |
+| Branch, await, mutate or perform multiple effects | `for...of` |
 
-Use arrays for ordered collections and objects for named fields; use tuples only when position has a stable contract. Prefer direct loops over chains that obscure effects. Sparse arrays have method-specific behavior: do not assume every method visits holes identically. Object/array spread is shallow; copying a collection does not isolate nested objects. Methods such as sort, reverse and splice mutate; choose non-mutating alternatives only where supported or copy before mutation. A const binding does not freeze its object.
+Use arrays for ordered collections and objects for named fields; use tuples only when position has a stable contract. Prefer direct loops over chains that obscure effects. Sparse arrays have method-specific behavior: do not assume `every` method visits holes identically. Object/array spread is shallow; copying a collection does not isolate nested objects. Methods such as `sort`, `reverse` and `splice` mutate; choose non-mutating alternatives only where supported or copy before mutation. A `const` binding does not freeze its object.
 
-Check numerical validity, rounding, units and range where consequential. Number arithmetic is floating-point, not exact decimal arithmetic; safe integer bounds matter. Do not select BigInt, scaled integers or decimal libraries without checking the domain's precision and serialization requirements.
+Check numerical validity, rounding, units and range where consequential. Number arithmetic is floating-point, not exact decimal arithmetic; safe integer bounds matter. Do not select `BigInt`, scaled integers or decimal libraries without checking the domain's precision and serialization requirements.
 
 ## Async work
 
-Use sequential awaits for ordering, rate limits, dependencies and shared state. Use Promise.all when all operations can safely run concurrently and the aggregate success contract fits; rejection does not cancel underlying operations, roll back side effects or bound concurrency. Promise.allSettled reports settled outcomes but does not enforce recovery. Choose a bounded concurrency mechanism when resources or external limits require it. AbortSignal only works when the underlying API honors it; cancellation is not automatic rollback.
+Use sequential awaits for ordering, rate limits, dependencies and shared state. Use `Promise.all` when all operations can safely run concurrently and the aggregate success contract fits; rejection does not cancel underlying operations, roll back side effects or bound concurrency. `Promise.allSettled` reports settled outcomes but does not enforce recovery. Choose a bounded concurrency mechanism when resources or external limits require it. `AbortSignal` only works when the underlying API honors it; cancellation is not automatic rollback.
 
 ```js
 // Illustrative: order and a shared rate constraint require sequential work.
@@ -38,7 +38,7 @@ for (const row of rows) {
 }
 ```
 
-This alone does not enforce an interval-based rate limit; use the project's actual limiter when needed. Avoid async forEach callbacks for work that must be awaited. Use try/finally or the project's supported resource-management mechanism for cleanup. Document deliberate detached work and ensure its failure is handled.
+This alone does not enforce an interval-based rate limit; use the project's actual limiter when needed. Avoid `async forEach` callbacks for work that must be awaited. Use `try/finally` or the project's supported resource-management mechanism for cleanup. Document deliberate detached work and ensure its failure is handled.
 
 ## Sources and provenance
 
