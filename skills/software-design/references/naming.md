@@ -31,4 +31,4 @@ These are semantic defaults, not a requirement to create classes or start every 
 - Prefer positive predicates where practical. Singular for individuals and plural/collective for collections. Avoid vague suffixes such as Manager, Handler, Helper or Util unless they convey a specific role.
 - Make expensive conversion, I/O, mutation, allocation or failure clear through the name, signature, or documentation. Do not impose Rust ownership or accessor spelling on JavaScript or Python.
 
-Source: [Rust API naming guidelines](https://rust-lang.github.io/api-guidelines/naming.html) (accessed December 12, 2026): names distinguish accessor/conversion costs and ownership in Rust. Generalize caller expectations, not Rust-specific prefixes. Legacy naming standard owns the project vocabulary preserved here.
+Source: [Rust API naming guidelines](https://rust-lang.github.io/api-guidelines/naming.html) (accessed December 12, 2026): names distinguish accessor/conversion costs and ownership in Rust. Generalize caller expectations, not Rust-specific prefixes. Legacy naming standard is the source of the project vocabulary recorded here.

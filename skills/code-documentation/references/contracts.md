@@ -52,4 +52,4 @@ Accessed December 12, 2026.
 | [fs source](https://doc.rust-lang.org/src/std/fs.rs.html) and [process source](https://doc.rust-lang.org/src/std/process.rs.html) | Read and process output distinguish I/O errors from legitimate empty values or exit status. |
 | [Diátaxis reference guidance](https://diataxis.fr/reference/) | Keep reference aligned with the product structure and separate it from tutorial content when useful. |
 
-Rust source observations are examples, not general language guarantees. The compiler development guide's proposed unsafe-specific URL was unavailable in this research pass; no rule is attributed to it. Preserve the legacy documentation standard, including PR #4 formatting and rendering requirements.
+Rust source observations are examples, not general language guarantees. The compiler development guide's proposed unsafe-specific URL was unavailable in this research pass; no rule is attributed to it. The formatting and rendering requirements above carry forward the legacy documentation standard, including PR #4 formatting and rendering requirements.

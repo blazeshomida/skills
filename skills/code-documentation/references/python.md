@@ -1,6 +1,6 @@
 # Python docstrings
 
-Apply shared documentation judgment first. Preserve the legacy Python docstring standard.
+Apply shared documentation judgment first. The conventions below carry forward the legacy Python docstring standard.
 
 ## Source format
 
