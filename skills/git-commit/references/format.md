@@ -1,6 +1,6 @@
 # Scoped commit format
 
-This is the proposed migrated convention, not the unmodified Conventional Commits specification or the entire upstream Gitmoji catalog. Honor existing repository rules and explicit exceptions until migration is approved.
+This is this collection's accepted reference convention, not the unmodified Conventional Commits specification or the entire upstream Gitmoji catalog. Use it in consumers that have adopted the reference policy; explicit project rules and existing automation contracts retain precedence.
 
 ## Grammar
 
@@ -27,7 +27,7 @@ The table expresses project pressure if a release is made; it does not mandate p
 
 ## Experimental scopes
 
-Use `unstable/` as a reserved prefix on an individual scope entry, not on the entire comma-separated list. This is the selected candidate interpretation for human-authored titles; existing consumers and parsers still require acceptance. Use it only for a documented non-stable surface. A bare `unstable`, empty suffix, or trailing `/unstable` used as a modifier is invalid. Keep scoped package names intact: `unstable/@scope/core` qualifies `@scope/core`, not `@scope`. Do not classify repo-wide work as unstable. `*` must appear alone; empty, duplicate or contradictory scope entries require correction or explicit disambiguation. A scope is a change location, not necessarily a release target; use the project's actual ownership mapping.
+Use `unstable/` as a reserved prefix on an individual scope entry, not on the entire comma-separated list. This is the accepted interpretation for human-authored titles; consumer integration and actual parser adoption remain separate. Use it only for a documented non-stable surface. A bare `unstable`, empty suffix, or trailing `/unstable` used as a modifier is invalid. Keep scoped package names intact: `unstable/@scope/core` qualifies `@scope/core`, not `@scope`. Do not classify repo-wide work as unstable. `*` must appear alone; empty, duplicate or contradictory scope entries require correction or explicit disambiguation. A scope is a change location, not necessarily a release target; use the project's actual ownership mapping.
 
 - `feat(unstable/parser): ✨ add draft streaming API` — patch pressure for the affected target only if no stable capability is affected.
 - `BREAKING(unstable/core): 💥 rename experimental API` — incompatible draft API change, patch pressure if confined to that experimental surface.
@@ -53,4 +53,4 @@ For projects using custom automation, reserve `chore(*): 🎉 release vX.Y.Z` fo
 
 ## Evidence
 
-Legacy commit standard supplies the custom grammar and mapping. [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) supplies prior art for structured history but uses optional scopes and different breaking syntax. [Gitmoji](https://gitmoji.dev/) supplies scan-marker prior art; project mapping is deliberate. [Git commit documentation](https://git-scm.com/docs/git-commit) supplies index and commit semantics. [SemVer 2.0.0](https://semver.org/) establishes stable API deprecation impact. Consulted December 12, 2026. Required scope, per-entry unstable syntax, deprecation mapping and meaningful version references are the selected human-policy candidates, subject to owner and consumer acceptance. These are not claims of existing parser support. The December 13 policy review inspected real starter release workflows and the Changesets action v1 input contract; action identity and behavior must be checked again before changing automation.
+Legacy commit standard supplies the custom grammar and mapping. [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) supplies prior art for structured history but uses optional scopes and different breaking syntax. [Gitmoji](https://gitmoji.dev/) supplies scan-marker prior art; project mapping is deliberate. [Git commit documentation](https://git-scm.com/docs/git-commit) supplies index and commit semantics. [SemVer 2.0.0](https://semver.org/) establishes stable API deprecation impact. Consulted December 12, 2026. Required scope, per-entry unstable syntax, deprecation mapping and meaningful version references are accepted human-facing reference policies (December 14, 2026), subject to consumer integration. These are not claims of existing parser support. The December 13 policy review inspected real starter release workflows and the Changesets action v1 input contract; action identity and behavior must be checked again before changing automation.
