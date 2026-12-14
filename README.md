@@ -6,7 +6,7 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 
 ## Status
 
-This repository is under development. Existing standards from the legacy standards are being audited and migrated incrementally.
+Skills is the canonical reference for the sixteen approved engineering/workflow and template dispositions. The historical legacy standards baseline remains available for provenance and consumers whose transition has not landed.
 
 - [Use the skills and browse the catalog](docs/usage.md)
 - [Repository instructions](AGENTS.md)
@@ -15,7 +15,7 @@ This repository is under development. Existing standards from the legacy standar
 - Migration manifest
 - Latest migration verification and dependency modernization
 
-Unmigrated standards remain owned by legacy standards. The manifest tracks authority transitions and consumer readiness.
+See the accepted reference scope. Existing project-specific configuration and execution gates remain authoritative; consumer cleanup and legacy standards retirement are not implied by reference acceptance.
 
 ## Structural validation
 
