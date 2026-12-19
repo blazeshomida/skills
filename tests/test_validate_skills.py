@@ -1,12 +1,17 @@
 """Regression tests for structural validation."""
 
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_skills import check_references, validate_collection
+from scripts.validate_skills import (
+    check_references,
+    validate_collection,
+    validate_marketplace,
+)
 
 
 class ValidationTests(unittest.TestCase):
@@ -147,6 +152,54 @@ class ValidationTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SKILL.md", result.stderr)
+
+
+class MarketplaceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "skills").mkdir()
+        (self.root / ".claude-plugin").mkdir()
+        self.manifest = self.root / ".claude-plugin" / "marketplace.json"
+        self.write({"name": "m", "owner": {"name": "o"}, "plugins": [self.plugin()]})
+
+    def plugin(self, **fields: object) -> dict[str, object]:
+        return {"name": "p", "source": "./", **fields}
+
+    def write(self, data: object) -> None:
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_valid_marketplace(self) -> None:
+        self.assertEqual(validate_marketplace(self.root), [])
+
+    def test_absent_marketplace_is_optional(self) -> None:
+        self.manifest.unlink()
+        self.assertEqual(validate_marketplace(self.root), [])
+
+    def test_malformed_json(self) -> None:
+        self.manifest.write_text("{", encoding="utf-8")
+        self.assertTrue(validate_marketplace(self.root))
+
+    def test_missing_fields_and_empty_plugins(self) -> None:
+        self.write({"name": "m", "plugins": []})
+        self.assertGreaterEqual(len(validate_marketplace(self.root)), 2)
+
+    def test_duplicate_names(self) -> None:
+        self.write({"name": "m", "owner": {"name": "o"}, "plugins": [self.plugin(), self.plugin()]})
+        self.assertIn("duplicate", validate_marketplace(self.root)[0])
+
+    def test_source_must_stay_inside_repository(self) -> None:
+        self.write({"name": "m", "owner": {"name": "o"}, "plugins": [self.plugin(source="../x")]})
+        self.assertTrue(validate_marketplace(self.root))
+
+    def test_plugin_needs_skills_directory(self) -> None:
+        (self.root / "skills").rmdir()
+        self.assertIn("no skills directory", validate_marketplace(self.root)[0])
+
+    def test_plugin_manifest_name_must_match(self) -> None:
+        (self.root / ".claude-plugin" / "plugin.json").write_text('{"name": "other"}', encoding="utf-8")
+        self.assertIn("must match", validate_marketplace(self.root)[0])
 
 
 if __name__ == "__main__":

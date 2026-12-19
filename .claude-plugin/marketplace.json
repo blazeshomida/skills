@@ -1,0 +1,16 @@
+{
+  "name": "blazeshomida-skills",
+  "owner": {
+    "name": "blazeshomida"
+  },
+  "metadata": {
+    "description": "Reusable agent skills for software engineering, design and release workflows."
+  },
+  "plugins": [
+    {
+      "name": "engineering-skills",
+      "source": "./",
+      "description": "Engineering, language, git and release, project infrastructure and design skills."
+    }
+  ]
+}

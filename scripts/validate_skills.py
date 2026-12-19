@@ -1,6 +1,7 @@
 """Validate the repository's packaged skills without executing their code."""
 
 import argparse
+import json
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -119,12 +120,76 @@ def validate_collection(directory: Path) -> list[str]:
     return errors
 
 
+def read_json_object(path: Path) -> tuple[dict[str, object], list[str]]:
+    """Read a JSON object, reporting unreadable or non-object content."""
+    try:
+        data: object = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        return {}, [f"{path}: cannot read JSON: {error}"]
+    if not isinstance(data, dict):
+        return {}, [f"{path}: must contain a JSON object"]
+    return data, []
+
+
+def validate_marketplace(root: Path) -> list[str]:
+    """Check the optional Claude Code plugin marketplace manifests.
+
+    Cover only what installation needs: parseable manifests, unique plugin names,
+    local sources inside the repository, and a skills directory per plugin. Leave
+    the host's own schema validation to the host (`claude plugin validate`).
+    """
+    manifest = root / ".claude-plugin" / "marketplace.json"
+    if not manifest.exists():
+        return []
+    data, errors = read_json_object(manifest)
+    if errors:
+        return errors
+    for field in ("name", "owner", "plugins"):
+        if field not in data:
+            errors.append(f"{manifest}: missing '{field}'")
+    owner = data.get("owner")
+    if "owner" in data and not (isinstance(owner, dict) and owner.get("name")):
+        errors.append(f"{manifest}: 'owner' must be an object with a name")
+    plugins = data.get("plugins")
+    if "plugins" in data and not (isinstance(plugins, list) and plugins):
+        errors.append(f"{manifest}: 'plugins' must be a nonempty list")
+        return errors
+    names: set[object] = set()
+    for entry in plugins if isinstance(plugins, list) else []:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
+            errors.append(f"{manifest}: each plugin needs a string name")
+            continue
+        name = entry["name"]
+        if name in names:
+            errors.append(f"{manifest}: duplicate plugin {name!r}")
+        names.add(name)
+        source = entry.get("source")
+        if not isinstance(source, str) or not source.startswith("./"):
+            errors.append(f"{manifest}: plugin {name!r} needs a local './' source")
+            continue
+        plugin = (root / source).resolve()
+        if not plugin.is_relative_to(root.resolve()) or not plugin.is_dir():
+            errors.append(f"{manifest}: plugin {name!r} source {source!r} is not a directory in the repository")
+            continue
+        if not (plugin / "skills").is_dir():
+            errors.append(f"{manifest}: plugin {name!r} has no skills directory")
+        plugin_manifest = plugin / ".claude-plugin" / "plugin.json"
+        if plugin_manifest.exists():
+            details, read_errors = read_json_object(plugin_manifest)
+            errors.extend(read_errors)
+            if not read_errors and details.get("name") != name:
+                errors.append(f"{plugin_manifest}: name must match marketplace entry {name!r}")
+    return errors
+
+
 def main() -> int:
     """Return nonzero on validation failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", default=ROOT / "skills")
     args = parser.parse_args()
     errors = validate_collection(args.directory)
+    if args.directory == ROOT / "skills":
+        errors.extend(validate_marketplace(ROOT))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

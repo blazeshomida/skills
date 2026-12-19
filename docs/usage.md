@@ -43,6 +43,18 @@ Inspect the generated lock (source commit and hashes), installed contents and pa
 
 Git-only alternative: from an authorized source checkout, verify the full source commit and export complete selected skill directories from that commit (not a potentially dirty worktree) into a fresh staging directory using Git archive. Review the exported files and copy into a verified destination only if it is absent; do not overwrite user files or follow untrusted symlinks. Keep the source commit and selected paths recorded. This alternative is optional and not a custom package manager.
 
+## Claude Code plugin marketplace
+
+The repository root is also a Claude Code marketplace (`.claude-plugin/marketplace.json`) with one plugin, `engineering-skills`, whose `source` is the repository root so that it serves `skills/` unchanged. The plugin manifest omits `version`, so Claude Code treats each commit as a new version; pin a revision by installing from a reviewed ref when reproducibility matters.
+
+```sh
+/plugin marketplace add blazeshomida/skills
+/plugin install engineering-skills@blazeshomida-skills
+/plugin marketplace update
+```
+
+The private repository needs Git credentials available to Claude Code. Installing enables all skills in the plugin; the selection guidance above still applies. `scripts/validate_skills.py` checks that both manifests parse, names match and the source stays inside the repository. It is not host validation: run `claude plugin validate .` and confirm discovery in a real session before relying on it. This does not install anything into claude.ai; upload skills there individually.
+
 ## Acceptance and updates
 
 Record the consumer revision, Skills source commit, selected guidance, mode and actual checks. Reference-mode acceptance verifies that the authorized connector can read the pinned entrypoints and required references. Native-mode acceptance additionally verifies installation/restoration and actual host discovery/resource loading where native use is required. Natural activation and execution quality remain separate behavioral evaluations; do not claim them based on source reading. Review source diffs before updating a pin. Retain the legacy fallback and report missing checks until migration acceptance.
