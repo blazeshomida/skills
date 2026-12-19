@@ -12,8 +12,8 @@ For new unbranded shadcn projects, the user-supplied case-sensitive preset is `b
 
 Existing project configuration remains authoritative:
 
-- The React starter at 43b7c28 documents applying `bIkeymI` with shadcn 4.24.1. Its actual components.json and stylesheet declare Base Vega, neutral, Lucide and Inter Variable, with RTL retained. This supersedes the earlier Luma/zinc/Tabler observation; it is evidence for the recorded generated configuration, not a guarantee about future CLI versions.
-- an application at d2685e7 documents its distinct `b1YmpVh4c` preset. Actual components.json and stylesheet declare Base Nova, neutral, Lucide and Inter Variable, with project-specific semantic marks and customized controls. Preserve this application-specific design and client-local data boundaries; do not introduce Start, Nitro, backend or auth incidentally.
+- A React starter documents applying `bIkeymI` with shadcn 4.24.1. Its actual components.json and stylesheet declare Base Vega, neutral, Lucide and Inter Variable, with RTL retained. This supersedes the earlier Luma/zinc/Tabler observation; it is evidence for the recorded generated configuration, not a guarantee about future CLI versions.
+- A separate application documents its distinct `b1YmpVh4c` preset. Actual components.json and stylesheet declare Base Nova, neutral, Lucide and Inter Variable, with project-specific semantic marks and customized controls. Preserve this application-specific design and client-local data boundaries; do not introduce Start, Nitro, backend or auth incidentally.
 - Use the preferred preset for compatible new work, not as an instruction to overwrite either existing theme. Inspect actual generated files, project instructions and installed CLI support. The current review read the landed files and recorded preset provenance; it did not regenerate a preset or run new browser checks.
 
 Neutral-first is a visual-design preference, not a requirement to remove semantic colors, change icons or override a brand. Use project tokens; theme editors such as tweakcn are optional tools for exploration, not conformance validators.

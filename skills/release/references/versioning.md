@@ -14,7 +14,7 @@ Use [Semantic Versioning 2.0.0](https://semver.org/) where the project declares 
 | Internal, test, documentation or tooling work | patch pressure by project convention if releasing it; no automatic publication |
 | Work confined to documented experimental surface | patch by project convention; no discount to stable impact |
 
-A stable API deprecation requires minor pressure even without removal; the legacy standards assigned patch, which is corrected here. A security fix, dependency change, or optimization that breaks a stable contract requires breaking classification, not a lower tag.
+A stable API deprecation requires minor pressure even without removal; an earlier version of this policy assigned patch, which is corrected here. A security fix, dependency change, or optimization that breaks a stable contract requires breaking classification, not a lower tag.
 
 For initial development at major zero, SemVer does not promise a stable public API. Document the project's actual pre-1.0 compatibility and bump policy; do not automatically assume either that all breaking changes require v1.0.0 or that existing consumers can be broken without notice. Establish stable API and 1.0.0 intent explicitly.
 

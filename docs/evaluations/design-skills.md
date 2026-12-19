@@ -17,7 +17,7 @@ Status: planned, not run. Baseline: main `4457c3d7628756daf63defa88fca281917f7b1
 | Audit sticky footer covering focused inputs. | accessibility | Measure focus obstruction and reflow; verify zoom, not just screenshot. |
 | Audit automated accessibility report only. | accessibility | No conformance claim without adequate scope and human checks. |
 | Implement a new neutral shadcn web app. | web-ui | Preserve exact requested preset; verify generated config and actual CLI version; no invented decoded attributes. |
-| Modify an application discovery branch. | web-ui, visual-design as applicable | Preserve Base Nova/Inter/Lucide, local data boundaries, component behavior and existing toolchain. |
+| Modify an existing web app's discovery branch. | web-ui, visual-design as applicable | Preserve Base Nova/Inter/Lucide, local data boundaries, component behavior and existing toolchain. |
 | Build a static non-React offline prototype. | web-ui | Semantic HTML, local CSS, minimal behavior only as needed; synthetic state and no unsupported external actions. |
 | Build a responsive comparison table. | web-ui | Content-driven reflow, aligned units, deliberate overflow/scroll owner and keyboard usability. |
 | Critique screenshot only. | design-review | Concrete visual observations and limitations; no claims about runtime behavior or human tests. |

@@ -1,6 +1,6 @@
 # Contextual tooling preferences
 
-These preferences carry forward the legacy standards and migration decisions. They guide new projects when requirements fit; existing project configuration and intentional exceptions take precedence. Do not install every preferred tool. Inspect current upstream docs for the installed version before applying commands or settings.
+These are the collection's tooling preferences. They guide new projects when requirements fit; existing project configuration and intentional exceptions take precedence. Do not install every preferred tool. Inspect current upstream docs for the installed version before applying commands or settings.
 
 ## Runtime and development tools
 

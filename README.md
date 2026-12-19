@@ -4,18 +4,13 @@ A collection of reusable agent skills for software engineering, design, research
 
 Skills follow the [Agent Skills specification](https://agentskills.io/specification).
 
-## Status
-
-Skills is the canonical reference for the sixteen approved engineering/workflow and template dispositions. The historical legacy standards baseline remains available for provenance and consumers whose transition has not landed.
+## Contents
 
 - [Use the skills and browse the catalog](docs/usage.md)
 - [Repository instructions](AGENTS.md)
-- Migration plan and acceptance gates
-- Migration decisions and ownership
-- Migration manifest
-- Latest migration verification and dependency modernization
+- [Behavioral evaluation pilot](docs/evaluations/README.md)
 
-See the accepted reference scope. Existing project-specific configuration and execution gates remain authoritative; consumer cleanup and legacy standards retirement are not implied by reference acceptance.
+Copy any skill directory under `skills/` into your own agent setup, or install the collection as a Claude Code plugin (see [usage](docs/usage.md#claude-code-plugin-marketplace)). Project-specific configuration and explicit local instructions take precedence over these skills.
 
 ## Structural validation
 
@@ -48,3 +43,7 @@ uv run --locked python scripts/evaluate_skills.py list
 ```
 
 The existing domain evaluation documents remain the coverage backlog. Expand the structured suite selectively after validating the pilot; keep structural checks, deterministic fixtures and behavioral results distinct.
+
+## License
+
+[MIT](LICENSE)
