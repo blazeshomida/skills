@@ -46,4 +46,4 @@ The existing domain evaluation documents remain the coverage backlog. Expand the
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Adapted third-party material and its licenses are listed in [third-party notices](THIRD-PARTY-NOTICES.md).
