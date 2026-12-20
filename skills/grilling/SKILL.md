@@ -36,4 +36,4 @@ When the session settles domain terms or hard-to-reverse decisions for a reposit
 
 The session is done when the frontier is empty: every branch visited, every needed fact looked up and nothing silently assumed. Summarize the settled decisions, the items deliberately deferred and where each was recorded. Grilling settles a plan; it does not authorize building it. Start implementation only after the user confirms the shared understanding and authorizes the work.
 
-Source: adapted from Matt Pocock's [grilling skill](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md) (MIT, commit 6634aff, accessed December 20, 2026). Changes: verified/inferred/assumed labels, explicit recording and an authorization boundary.
+Source: adapted from Matt Pocock's [grilling skill](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md) (MIT, commit 6634aff, accessed December 20, 2026; [upstream license](LICENSE-mattpocock-skills.txt)). Changes: verified/inferred/assumed labels, explicit recording and an authorization boundary.
