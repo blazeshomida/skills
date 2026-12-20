@@ -5,6 +5,7 @@
 - Use `snake_case` for parameters, methods and modules, `PascalCase` for types/classes and `UPPER_SNAKE_CASE` for constants and enum members. Preserve established abbreviations and compatibility names.
 - A leading underscore signals a non-public name; it is not access control. Double-leading underscores implement name mangling in classes; use defined dunder protocols only for their actual semantics.
 - Prefer ordinary modules until a package has genuine organizational needs. Keep imports first, avoid wildcard imports, cycles and import-time work. Use deliberate public re-exports and `__all__` where useful; do not treat `__all__` as privacy or security enforcement.
+- Within a package, use direct local imports where they fit the project's import convention. Across module boundaries, import supported interfaces (including documented public submodules), not another owner's `_private` implementation. Treat `__init__.py` re-exports as intentional public surfaces, not mandatory facades for every package; verify import resolution and cycles. Retain framework and test-discovery layout constraints.
 - Separate persistence, parsing, presentation and computation when responsibilities differ. Use standard protocols such as iteration, length and containment when the semantics genuinely fit.
 
 ## Types and runtime boundaries

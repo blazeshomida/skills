@@ -29,6 +29,7 @@ The following prompts adapt interaction-design heuristics to developer tools; th
 | Learning | Are examples, signatures, reference docs and errors sufficient to complete realistic tasks? |
 | Evolution | Are public contracts and migration paths clear? Can the implementation evolve without surprising consumers? |
 | Maintainer experience | Can a contributor locate ownership, invariants, and tests and safely change the relevant behavior? |
+| Agent legibility | Can a fresh agent find supported entrypoints, the owning implementation, relevant contracts, tests and verification commands from discoverable source without relying on past chats or reading unrelated modules? |
 
 ## Worked interface sketch
 
@@ -44,7 +45,7 @@ This is hypothetical calling code, not a claim that such an API exists. The desi
 
 Walk representative users through discovery, learning, setup, execution, interpretation, recovery, extension and maintenance. Select the relevant stages. Compare task completion, time to first correct result, failed attempts, repeated setup, lookup burden, and reported difficulty where observable. Inspect actual call sites for recurring workarounds or boilerplate before assuming an abstraction will help.
 
-Prefer user observation for claims about human usability. Control the task, environment, starting knowledge and available resources when comparing designs. Report sample size, context and uncertainty. Agent task runs and automated contract tests can reveal friction or correctness problems but cannot establish human satisfaction, mental workload or flow. Do not equate a single metric with developer productivity.
+For an agent-legibility comparison, give isolated agents the same focused change request, starting context, permissions, tools and repository fixture. Observe correct owner identification, unrelated files inspected where observable, private-boundary violations, scope of changes, and independent verification. Compare actual behavior rather than directory depth, file count or token count alone; record unexpected regressions. Prefer user observation for claims about human usability. Control the task, environment, starting knowledge and available resources when comparing designs. Report sample size, context and uncertainty. Agent task runs and automated contract tests can reveal friction or correctness problems but cannot establish human satisfaction, mental workload or flow. Do not equate a single metric with developer productivity.
 
 ## Research basis
 

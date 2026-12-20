@@ -8,11 +8,13 @@
 | Correctness | Can relevant inputs, boundaries, state transitions or errors produce incorrect results? |
 | Safety | Are authorization, validation, resource ownership and unchecked obligations preserved? |
 | Compatibility | Do existing callers, serialized formats, configuration, migrations and public exports still work as promised? |
-| Architecture | Are responsibilities, dependency directions and abstractions appropriate to actual change patterns? |
+| Architecture | Are responsibilities, dependency directions and abstractions appropriate to actual change patterns? Are imports across module boundaries supported, shared rules coherently owned, and focused changes locally discoverable without unrelated restructuring? |
 | Consumer experience | Can users discover, understand, use and recover from the interface without accidental complexity? |
 | Verification | Do tests assert independent expectations and exercise the relevant real boundaries and failures? |
 | Documentation | Do contracts and examples agree with actual behavior and generated output? |
 | Operational effects | Are consequential performance, resource, deployment and rollback assumptions supported? |
+
+Use software-design and project conventions when judging module boundaries. Report demonstrable coupling, broken supported imports or ambiguous ownership with evidence; do not treat directory depth, file count or a personal layout preference as a defect by itself.
 
 Scale review effort to risk. Review the entire relevant diff; inspect connected unchanged code rather than treating each changed line in isolation. For a coherent multi-commit workstream, inspect the combined integration outcome and individual commits where their ordering, migration or risk matters. Small commits do not imply separate PRs. Split review scope when independent objectives, risks or release requirements warrant it.
 
