@@ -6,6 +6,8 @@ Some skills adapt material from other MIT-licensed projects. Each adapted file n
 
 Source: https://github.com/mattpocock/skills at commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
 
+Each adapted skill directory carries a copy of the license below as `LICENSE-mattpocock-skills.txt`, so a copied directory keeps the notice.
+
 Adapted in:
 
 - `skills/grilling/SKILL.md`, from `skills/productivity/grilling/SKILL.md`
