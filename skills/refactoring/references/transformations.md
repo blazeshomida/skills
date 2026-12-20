@@ -6,12 +6,14 @@
 | --- | --- | --- |
 | Confusing expressions or names | Clarify domain vocabulary; extract a meaningful expression if helpful | Same units, evaluation order and side effects. |
 | Mixed responsibilities | Separate decisions that change independently | No new cycles or scattered invariants. |
+| Related behavior scattered or crowded with unrelated files | Group within the owning module, recursively only where useful | Preserve imports, behavior, test discovery and framework constraints. |
+| Consumers reach into another module's private implementation | Route through an intentional interface or move genuinely shared policy to its appropriate owner | Preserve supported public paths; avoid cycles, accidental exports and new shared dumping grounds. |
 | Repeated meaningful policy | Consolidate at its actual owner | Same semantics, not just similar syntax. |
 | Hard-to-test legacy dependency | Introduce a narrow seam at a meaningful boundary | Preserve real behavior and production defaults. |
 | Feature difficult to add | Make preparatory structural changes first | Existing behavior remains green before feature. |
 | Bloated or speculative abstraction | Inline or simplify unnecessary indirection | Maintain required extension and compatibility points. |
 
-Avoid automatic rule-of-three extraction, mandatory layers and arbitrary length targets. Evaluate coupling, locality of change and reader obligations. Do not move complexity from a consumer into an unmaintainable helper. Preserve existing supported entry points and use explicit migrations for authorized breaks.
+Use software-design for ownership and module-boundary decisions; trace actual consumers before moves and check the resulting dependency map. Avoid automatic rule-of-three extraction, mandatory layers and arbitrary length targets. Evaluate coupling, locality of change and reader obligations. Do not move complexity from a consumer into an unmaintainable helper. Preserve existing supported entry points and use explicit migrations for authorized breaks.
 
 ## Legacy code
 

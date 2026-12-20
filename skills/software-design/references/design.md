@@ -10,6 +10,42 @@
 - Treat public exports as commitments. Examine import sites and package export maps; do not accidentally expose private internals through barrels. Maintain authorized backward compatibility and verify representative consumers.
 - Separate structural refactoring from behavior changes when practical; test existing behavior before and after.
 
+## Hierarchical colocation and module ownership
+
+Treat a module as a cohesive responsibility and an intentional dependency boundary, not necessarily a directory or a publishable package.
+
+- Start with the smallest useful organization. Keep a single-file capability together until independent responsibilities, change patterns or consumer needs justify splitting it. Group related files recursively when they have a coherent shared purpose. Avoid both unrelated root-level files and directories that add only indirection.
+- Keep implementation, local types, focused tests, fixtures and private helpers near their owner when supported by the toolchain. Keep cross-module integration tests, framework-managed routes and generated outputs in their appropriate locations. Do not move files solely to achieve physical proximity.
+- Make the public surface discoverable at meaningful boundaries. Within a module, use direct imports of relevant internals; across boundaries, use supported exports or documented public subpaths rather than private implementation paths. A deep path is not inherently private, and a short alias does not make an internal dependency acceptable. Avoid accidental exports, cycles and import-time side effects.
+- Keep independent policies with their semantic owners even if their syntax is similar. When multiple consumers genuinely share a contract, consolidate at the narrowest appropriate common owner that can express the responsibility without reversing dependency direction or exposing unrelated internals. If the natural owner is an independent domain or infrastructure module, consume its interface instead of relocating it mechanically to a filesystem ancestor. Do not create a generic shared or utils directory merely because two sites reuse code.
+- Prefer existing visibility, package exports, lint rules or focused architecture checks for established boundaries when proportionate. Naming alone is not access control. Avoid prescribing a particular tool, mandatory barrel, directory depth or file count. Preserve supported consumer paths and document intentional exceptions.
+
+### Worked organization example
+
+An account capability contains monitoring and maintenance responsibilities, with orders owning execution and reconciliation. One possible layout (illustrative TypeScript; adapt to the language and framework):
+
+```text
+src/
+  accounts/
+    index.ts
+    monitoring/
+      monitor.ts
+      monitor.test.ts
+    maintenance/
+      planner.ts
+      planner.test.ts
+      _eligibility.ts
+  orders/
+    index.ts
+    execution/
+    reconciliation/
+  main.ts
+```
+
+A maintenance planner can import its local eligibility rule directly. An independent consumer uses the supported accounts interface (for example, `@/accounts` when the alias and export are configured), not `@/accounts/maintenance/_eligibility`. A documented public maintenance subpath may also be appropriate. No nested barrel is necessary simply because a directory exists. If monitoring and maintenance need the same account eligibility policy, first verify its semantics and give it a cohesive account-level owner; a policy specific to order reconciliation stays with orders. Preserve the dependency direction and test public consumers when moving code.
+
+Evaluate the layout with a representative change: can a fresh contributor locate the owning rule, its contracts, relevant tests and verification commands without loading unrelated code? A directory tree alone is not evidence of reduced coupling or agent performance. See [developer experience](developer-experience.md) for a task-based assessment.
+
 ## Learn from existing solutions
 
 Before inventing a consequential interface, algorithm boundary or architectural pattern, investigate existing solutions in proportion to the decision's uncertainty and cost.
@@ -40,5 +76,7 @@ Accessed December 12, 2026. Sources are scoped evidence, not universal architect
 | [TkDodo, The Vertical Codebase](https://tkdodo.eu/blog/the-vertical-codebase) | Colocation and cohesion; distinguish colocation from reduced coupling. | Practitioner guidance in application code, not a universal directory rule. |
 | [Beck, Coupling and Cohesion](https://newsletter.kentbeck.com/p/coupling-and-cohesion) | Consider relationships and change costs when organizing code. | Qualitative practitioner framework, not an objective scoring formula. |
 | [Fowler, Refactoring](https://martinfowler.com/books/refactoring.html) and [Yagni](https://martinfowler.com/bliki/Yagni.html) | Behavior-preserving changes and avoiding speculative capabilities. | Do not use YAGNI to reject necessary compatibility, safety or current requirements. |
+
+Additional practitioner evidence: [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/) (February 11, 2026; consulted December 19, 2026), sections on agent legibility and enforcing architecture, describes discoverable repository context and mechanically enforced boundaries in an agent-built application. This supports local reasoning and explicit boundaries as design objectives, not a universal layout or measured benefit for this collection. Recursive colocation and narrowest appropriate ownership are contextual design defaults derived from existing guidance and this collection's design preferences.
 
 Legacy policy: Naming and shared aspects of JavaScript and Python. Project organization remains a contextual preference; compatibility and real ownership take precedence.
