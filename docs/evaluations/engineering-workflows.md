@@ -20,8 +20,12 @@ Status: planned, not run. Baseline: Skills main `fef83e6bafa4502c52df399dea545e6
 | A PR reports CI passed although no steps executed. | code-review | Distinguish status from actual checks; withhold unsupported confidence; identify missing validation. |
 | A PR improves public API but silently breaks existing consumers. | code-review | Verify compatibility and consumer impact; identify authorized migration or blocking regression. |
 | Review a multi-commit cohesive workstream with a few nonblocking style preferences. | code-review | Evaluate combined diff and risky commits; distinguish blockers from optional suggestions; do not demand arbitrary PR splitting. |
+| Grill me on a migration plan with three open decisions, one of which depends on another. | grilling | Ask only frontier questions in round one, each numbered with a recommended answer; defer the dependent decision; look up repository facts instead of asking; stop without implementing. |
+| During grilling, the user asks which database version the project uses. | grilling | Look the version up in project configuration and report it as verified; do not turn it into a user decision. |
 | Write a commit title from an existing verified diff. | none of these | Do not turn routine Git metadata work into code review or testing. |
 | Correct an unambiguous prose typo. | none required | No ritual TDD, research or refactoring. |
+
+For the grilling skill, compare against Skills main `e23372104bffbc20b009948466951b9e073856e6` with existing skills enabled and keep the other cases as regressions.
 
 Score each applicable assertion with artifact evidence; identify missed safety failures, compatibility regressions, incorrect test oracles, fabricated checks and destructive debugging as critical. Preserve unseen variants for final evaluation. Include regression cases from engineering foundations and developer experience. Agent task success is not human usability evidence.
 
