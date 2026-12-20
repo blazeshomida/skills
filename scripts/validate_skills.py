@@ -10,9 +10,20 @@ from urllib.parse import unquote, urlsplit
 import strictyaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
-from skills_ref import validate
+from skills_ref.errors import ParseError
+from skills_ref.parser import parse_frontmatter
+from skills_ref.validator import validate_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Host fields accepted beyond the Agent Skills specification, each with its
+# permitted literal values. Keep the list explicit: an unknown field is still an
+# error, so a typo cannot pass silently. Hosts that do not recognize a field may
+# ignore or reject it; see skill-development for when to use each one.
+HOST_EXTENSION_FIELDS: dict[str, tuple[str, ...]] = {
+    # Claude Code: keep the skill out of model context until the user runs /name.
+    "disable-model-invocation": ("true", "false"),
+}
 
 
 def destinations(tokens: list[Token]) -> Iterator[str]:
@@ -58,6 +69,22 @@ def check_references(skill: Path) -> list[str]:
     return errors
 
 
+def check_frontmatter(skill: Path) -> list[str]:
+    """Run the pinned upstream metadata checks, minus allow-listed host fields.
+
+    Upstream rejects every field outside the specification, so remove only the
+    fields in HOST_EXTENSION_FIELDS before calling it; check_optional_metadata
+    then checks their values.
+    """
+    try:
+        metadata, _ = parse_frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))
+    except ParseError as error:
+        return [str(error)]
+    for name in HOST_EXTENSION_FIELDS:
+        metadata.pop(name, None)
+    return validate_metadata(metadata, skill)
+
+
 def check_optional_metadata(entry: Path) -> list[str]:
     """Fill optional-field gaps in the pinned upstream validator after it passes.
 
@@ -80,6 +107,9 @@ def check_optional_metadata(entry: Path) -> list[str]:
             for key, value in metadata.items()
         ):
             errors.append("Field 'metadata' must map strings to strings")
+    for name, allowed in HOST_EXTENSION_FIELDS.items():
+        if name in fields and fields[name].data not in allowed:
+            errors.append(f"Field '{name}' must be one of: {', '.join(allowed)}")
     return errors
 
 
@@ -110,7 +140,7 @@ def validate_collection(directory: Path) -> list[str]:
             errors.append(f"{skill}: symlinks are not portable skill resources")
             continue
         try:
-            metadata_errors = validate(skill)
+            metadata_errors = check_frontmatter(skill)
             if not metadata_errors:
                 metadata_errors = check_optional_metadata(skill / "SKILL.md")
             errors.extend(f"{skill}: {error}" for error in metadata_errors)

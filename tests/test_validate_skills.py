@@ -117,6 +117,44 @@ class ValidationTests(unittest.TestCase):
         )
         self.assertEqual(validate_collection(self.root), [])
 
+    def test_user_invoked_skill(self) -> None:
+        for value in ("true", "false"):
+            with self.subTest(value=value):
+                self.entry.write_text(
+                    "---\nname: example\ndescription: Example.\n"
+                    f"disable-model-invocation: {value}\n---\n",
+                    encoding="utf-8",
+                )
+                self.assertEqual(validate_collection(self.root), [])
+
+    def test_user_invoked_skill_needs_literal_boolean(self) -> None:
+        for value in ("yes", "True", "1", "", "\n  nested: true"):
+            with self.subTest(value=value):
+                self.entry.write_text(
+                    "---\nname: example\ndescription: Example.\n"
+                    f"disable-model-invocation: {value}\n---\n",
+                    encoding="utf-8",
+                )
+                errors = validate_collection(self.root)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("disable-model-invocation", errors[0])
+
+    def test_extension_keeps_upstream_checks(self) -> None:
+        self.entry.write_text(
+            "---\nname: Other\ndescription: Example.\n"
+            "disable-model-invocation: true\n---\n",
+            encoding="utf-8",
+        )
+        self.assertTrue(validate_collection(self.root))
+
+    def test_other_host_fields_stay_rejected(self) -> None:
+        self.entry.write_text(
+            "---\nname: example\ndescription: Example.\n"
+            "user-invocable: false\n---\n",
+            encoding="utf-8",
+        )
+        self.assertIn("user-invocable", validate_collection(self.root)[0])
+
     def test_skill_scripts_are_not_executed(self) -> None:
         scripts = self.skill / "scripts"
         scripts.mkdir()
