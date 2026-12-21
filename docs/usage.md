@@ -1,6 +1,6 @@
 # Use the skills
 
-The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 30 by default.
+The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 32 by default.
 
 ## Consumption modes
 
@@ -20,8 +20,8 @@ Not sure which skill fits? The [reach-for-it-when guide](../skills/skill-picker/
 
 | Area | Skills |
 | --- | --- |
-| Meta | [skill-development](../skills/skill-development/SKILL.md), [skill-picker](../skills/skill-picker/SKILL.md) (user-invoked) |
-| Planning | [grilling](../skills/grilling/SKILL.md), [linear-planning](../skills/linear-planning/SKILL.md) (user-invoked) |
+| Meta | [skill-development](../skills/skill-development/SKILL.md), [skill-picker](../skills/skill-picker/SKILL.md) (user-invoked), [handoff](../skills/handoff/SKILL.md) (user-invoked) |
+| Planning | [grilling](../skills/grilling/SKILL.md), [grill-with-docs](../skills/grill-with-docs/SKILL.md) (user-invoked), [linear-planning](../skills/linear-planning/SKILL.md) (user-invoked) |
 | Engineering | [software-design](../skills/software-design/SKILL.md), [code-safety](../skills/code-safety/SKILL.md), [code-documentation](../skills/code-documentation/SKILL.md), [testing](../skills/testing/SKILL.md), [refactoring](../skills/refactoring/SKILL.md), [debugging](../skills/debugging/SKILL.md), [code-review](../skills/code-review/SKILL.md) |
 | Languages | [javascript](../skills/javascript/SKILL.md), [typescript](../skills/typescript/SKILL.md), [python](../skills/python/SKILL.md), [rust](../skills/rust/SKILL.md) |
 | Git and release | [git-commit](../skills/git-commit/SKILL.md), [git-worktree](../skills/git-worktree/SKILL.md), [pull-request](../skills/pull-request/SKILL.md), [release](../skills/release/SKILL.md) |

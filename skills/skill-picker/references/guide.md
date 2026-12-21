@@ -9,6 +9,7 @@ Paths below are relative to the collection's `skills/` directory.
 ## Planning and deciding
 
 - `grilling`: a plan, design or idea still has open decisions, and you want them settled one round at a time before anyone builds.
+- `grill-with-docs` (user-invoked): the same grilling, but each settled term and hard-to-reverse decision should land in the repository's glossary and decision records as it settles.
 - `linear-planning` (user-invoked): a plan is settled and you want it written up as a spec, Linear tickets with blocking relations, or both.
 - `product-design`: deciding what should exist, for whom and where it lives: scope, user workflows, navigation, priorities, requirements.
 - `software-design`: choosing module boundaries, a public API, names or an abstraction, or comparing a structural change with a simpler one.
@@ -57,12 +58,14 @@ Paths below are relative to the collection's `skills/` directory.
 
 - `skill-development`: creating, revising, auditing or evaluating a skill.
 - `skill-picker` (user-invoked): you are not sure which of these fits what you are doing.
+- `handoff` (user-invoked): work is moving to another session, assistant or person, and they need a document they can continue from without this conversation.
 
 ## Common pairings
 
-- Settle, then build: `grilling`, then `linear-planning` to turn the decisions into tickets, then `software-design` and `testing`.
+- Settle, then build: `grilling` (or `grill-with-docs` to record as you go), then `linear-planning` to turn the decisions into tickets, then `software-design` and `testing`.
 - Fix a bug: `debugging`, then `testing` for the regression test, then `git-commit`.
 - Change untested code: `testing` for characterization tests, then `refactoring`, then the feature.
+- Pass work on: finish the step in hand, then `handoff`, led by the Linear issue.
 - Ship a change: `git-commit`, then `pull-request`; `code-review` before merging.
 - Build a screen: `product-design`, `interaction-design`, `visual-design`, `web-ui`, then `accessibility` and `design-review`.
 
