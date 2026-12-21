@@ -17,6 +17,7 @@ Adapted in:
 - `skills/grill-with-docs/SKILL.md`, from `skills/engineering/grill-with-docs/SKILL.md`
 - `skills/handoff/SKILL.md`, from `skills/productivity/handoff/SKILL.md`
 - `skills/debugging/` (`SKILL.md`, `references/investigation.md`), from `skills/engineering/diagnosing-bugs/SKILL.md`
+- `skills/code-review/` (`SKILL.md`, `references/review.md`), from `skills/engineering/code-review/SKILL.md`
 
 ```text
 MIT License
