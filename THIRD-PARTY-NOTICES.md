@@ -18,6 +18,7 @@ Adapted in:
 - `skills/handoff/SKILL.md`, from `skills/productivity/handoff/SKILL.md`
 - `skills/debugging/` (`SKILL.md`, `references/investigation.md`), from `skills/engineering/diagnosing-bugs/SKILL.md`
 - `skills/code-review/` (`SKILL.md`, `references/review.md`), from `skills/engineering/code-review/SKILL.md`
+- `skills/pull-request/` (`SKILL.md`, `references/integration.md`, `assets/pull_request_template.md`), from `skills/engineering/pr/SKILL.md`
 
 ```text
 MIT License

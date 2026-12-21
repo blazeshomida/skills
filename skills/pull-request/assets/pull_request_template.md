@@ -1,6 +1,6 @@
 # Summary
 
-<!-- Explain the result and why it matters. -->
+<!-- Explain the result and why it matters. For a structural change, add the smallest visual that makes the point. -->
 
 ## Changes
 
@@ -18,7 +18,7 @@
 
 ## Breaking Changes, Migration and Risk
 
-<!-- Explain compatibility, required user action, rollout or other consequential risks. Omit if inapplicable. -->
+<!-- Always state the door (one-way or two-way) and the blast radius. Add compatibility, required user action, rollout or other consequential risks where they apply. -->
 
 ## Linked Issues or Decisions
 
