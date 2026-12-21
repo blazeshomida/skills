@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Prepare, open, update, assess readiness or integrate a pull request. Use for coherent integration scope, PR descriptions, review evidence, draft status, merge strategy and landed-change verification. Not for merely writing code-review findings, drafting an individual commit or publishing artifacts.
+description: Open, describe, update, assess or merge a pull request, covering integration scope, review evidence, draft status, merge strategy and landed-change verification. Not for code-review findings, single commits or publishing.
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/pr"
   upstream-license: "MIT, Copyright (c) 2026 Matt Pocock"

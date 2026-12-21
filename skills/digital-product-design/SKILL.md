@@ -1,6 +1,6 @@
 ---
 name: digital-product-design
-description: Coordinate substantial multidisciplinary digital product design, such as a new application, redesign or end-to-end prototype, when the user needs discovery, scope, visual direction, interaction, implementation or evaluation coordinated. Not for isolated styling, routine coding, print, branding or developer API design.
+description: Coordinate a new application, redesign or end-to-end prototype across discovery, scope, visual direction, interaction, implementation and evaluation. Not for isolated styling, routine coding, print, branding or developer API design.
 ---
 
 # Digital product design

@@ -1,6 +1,6 @@
 ---
 name: software-design
-description: Design or review software architecture, module boundaries, public APIs, domain models and glossaries, architecture decision records, semantic naming, cohesion, coupling, and abstractions. Use for meaningful structural changes, developer-facing interface usability, API naming or responsibility decisions, not routine syntax edits, visual design, or general formatting.
+description: Software architecture, covering module boundaries, public APIs, domain models and glossaries, decision records, naming, cohesion, coupling and abstractions. Use for structural changes or API naming and responsibility decisions; not syntax or visual design.
 ---
 
 # Software design

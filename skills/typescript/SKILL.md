@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: Implement or review TypeScript type models, public signatures, narrowing, runtime boundary typing, generics, discriminated unions, inference, declaration exports and compiler correctness settings. Use for substantive TypeScript-specific decisions, not purely JavaScript runtime behavior, visual styling or routine formatting.
+description: TypeScript types, covering type models, public signatures, narrowing, runtime boundary typing, generics, discriminated unions, inference, declaration exports and compiler settings. Not for JavaScript runtime behavior, styling or formatting.
 ---
 
 # TypeScript

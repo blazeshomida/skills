@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Draft, validate or create commit messages and commits; use for meaningful commit boundaries, scoped tags, Gitmoji, stable and unstable change classification, staging and commit-history conventions. Not for PR merging, worktree cleanup or publishing a release.
+description: Commit messages and commits, covering commit boundaries, scoped tags, Gitmoji, stable and unstable change classification, staging and history conventions. Use when drafting, validating or creating a commit; not merging or releasing.
 ---
 
 # Git commit

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current session into a handoff document that another agent or person can continue from without this conversation, led by the Linear issue and the skills revision and linking records instead of copying them. Started by the user, optionally with what the next session will do.
+description: Compact the session into a handoff document another agent or person can continue from, led by the Linear issue and skills revision and linking records instead of copying them. Started by the user.
 disable-model-invocation: true
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/handoff"

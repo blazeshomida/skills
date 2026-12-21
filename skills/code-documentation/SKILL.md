@@ -1,6 +1,6 @@
 ---
 name: code-documentation
-description: Write or review code comments, public API contracts, JSDoc, Python docstrings, Rustdoc, examples, and generated API reference content. Use when documenting behavior, constraints, guarantees, failures or non-obvious implementation decisions; not for routine code formatting or product copy.
+description: Code comments, docstrings, JSDoc, Rustdoc, public API contracts, examples and generated API reference. Use when documenting behavior, guarantees, failures or non-obvious decisions; not for formatting or product copy.
 ---
 
 # Code documentation

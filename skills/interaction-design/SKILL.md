@@ -1,6 +1,6 @@
 ---
 name: interaction-design
-description: Design or revise digital control behavior, navigation transitions, forms, dialogs, command palettes, wizards, gestures, feedback, focus and motion. Use for interaction contracts and state transitions rather than visual styling, product scope or generic code changes.
+description: How digital controls behave, covering navigation transitions, forms, dialogs, command palettes, wizards, gestures, feedback, focus and motion. Use for interaction contracts and state transitions; not visual styling or product scope.
 ---
 
 # Interaction design

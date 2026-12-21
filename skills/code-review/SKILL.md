@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review code changes, diffs, commits or pull requests for concrete defects, regressions, maintainability, developer experience, compatibility and verification gaps. Use when asked to assess quality or integration readiness; not merely to generate PR metadata or merge a change.
+description: Review a diff, commit or pull request for defects, regressions, compatibility, maintainability and verification gaps. Use when assessing quality or readiness to merge; not for writing PR metadata or merging.
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review"
   upstream-license: "MIT, Copyright (c) 2026 Matt Pocock"
