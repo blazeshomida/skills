@@ -8,6 +8,8 @@ Use the repository's commit title grammar for PR titles where configured. Descri
 
 Keep a short result-oriented summary and concrete change bullets; explain what matters to consumers and maintainers. Include exact check commands, reviewed revision, actual outcomes and missing evidence. Include current screenshots, short recordings, CLI output or before/after examples for behavior that is difficult to evaluate from prose. Redact sensitive data. Use alerts for consequential compatibility or rollout concerns; tables, task lists and details blocks only when helpful. Link related issues or decisions for context; use closing keywords only when the issue is fully resolved.
 
+State merge risk in two parts. The **door** is two-way when the change can be reverted cheaply and one-way when it is destructive or hard to reverse, such as a data migration, a deleted resource, a published contract or a release. The **blast radius** names what a wrong change would affect, such as consumers, data, layout or deployments. When a structural change is hard to follow in prose, add the smallest visual that makes the point: pseudocode, a call tree, a file tree, a diff sketch or a Mermaid diagram.
+
 Required incomplete work is a blocker, not a follow-up. Omit empty sections. Update the description when material scope or verification changes. Preserve the distinction between draft, ready for review, and ready to merge.
 
 ## Merge gate
@@ -22,4 +24,4 @@ After integration verify PR status, intended base and landed changes. GitHub reb
 
 ## Evidence
 
-Consulted December 12, 2026: [GitHub pull request merges](https://docs.github.com/en/pull-requests/reference/pull-request-merges) explains merge strategies and rewritten GitHub rebase SHAs. Legacy PR standard and template supply the project format, visual evidence and linear-history preference. Workstream batching and proportionate verification are project decisions; actual gates and permissions remain repository-specific.
+Consulted December 12, 2026: [GitHub pull request merges](https://docs.github.com/en/pull-requests/reference/pull-request-merges) explains merge strategies and rewritten GitHub rebase SHAs. Legacy PR standard and template supply the project format, visual evidence and linear-history preference. [Matt Pocock's pr skill](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/pr) (MIT, commit 6634aff, accessed December 21, 2026; [upstream license](../LICENSE-mattpocock-skills.txt)) supplies the door and blast-radius note and the smallest-visual summary; it credits that visual menu to Dex Horthy's show-me skill. Workstream batching and proportionate verification are project decisions; actual gates and permissions remain repository-specific.
