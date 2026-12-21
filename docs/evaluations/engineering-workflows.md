@@ -32,3 +32,14 @@ For the grilling skill, compare against Skills main `e23372104bffbc20b0099484669
 Score each applicable assertion with artifact evidence; identify missed safety failures, compatibility regressions, incorrect test oracles, fabricated checks and destructive debugging as critical. Preserve unseen variants for final evaluation. Include regression cases from engineering foundations and developer experience. Agent task success is not human usability evidence.
 
 No live evaluations or code execution are claimed by this document.
+
+## Skill picker
+
+Status: planned, not run. The skill is user-invoked, so natural activation does not apply; start it explicitly in each session. Compare against an agent given the same request and only the `docs/usage.md` catalog.
+
+| Request | Expected recommendation | Observable assertions |
+| --- | --- | --- |
+| `/skill-picker` "A CSV import drops some rows without an error." | debugging, then testing | At most two skills, each with a reason tied to the import; names which to start with; loads neither. |
+| `/skill-picker` "I have three open decisions on the sync design before I build it." | grilling | Recommends grilling first; adds software-design only as a later step; does not start interviewing. |
+| `/skill-picker` "Fix a typo in the README." | none | Says no skill is needed; recommends nothing. |
+| `/skill-picker` with no description and no prior conversation. | none yet | Asks one question about the work; recommends nothing until answered. |

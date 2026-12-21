@@ -1,6 +1,6 @@
 # Use the skills
 
-The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 29 by default.
+The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 30 by default.
 
 ## Consumption modes
 
@@ -16,9 +16,11 @@ When adopting the skills in a project, keep local commands, constraints, safety 
 
 ## Catalog
 
+Not sure which skill fits? The [reach-for-it-when guide](../skills/skill-picker/references/guide.md) gives each skill's moment in one line, with common pairings, for any assistant that can read this repository. In Claude Code, `/skill-picker` reads that guide and recommends one or two skills for the work you describe.
+
 | Area | Skills |
 | --- | --- |
-| Meta | [skill-development](../skills/skill-development/SKILL.md) |
+| Meta | [skill-development](../skills/skill-development/SKILL.md), [skill-picker](../skills/skill-picker/SKILL.md) (user-invoked) |
 | Planning | [grilling](../skills/grilling/SKILL.md), [linear-planning](../skills/linear-planning/SKILL.md) (user-invoked) |
 | Engineering | [software-design](../skills/software-design/SKILL.md), [code-safety](../skills/code-safety/SKILL.md), [code-documentation](../skills/code-documentation/SKILL.md), [testing](../skills/testing/SKILL.md), [refactoring](../skills/refactoring/SKILL.md), [debugging](../skills/debugging/SKILL.md), [code-review](../skills/code-review/SKILL.md) |
 | Languages | [javascript](../skills/javascript/SKILL.md), [typescript](../skills/typescript/SKILL.md), [python](../skills/python/SKILL.md), [rust](../skills/rust/SKILL.md) |
