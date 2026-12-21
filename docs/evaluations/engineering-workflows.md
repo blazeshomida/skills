@@ -22,10 +22,12 @@ Status: planned, not run. Baseline: Skills main `fef83e6bafa4502c52df399dea545e6
 | Review a multi-commit cohesive workstream with a few nonblocking style preferences. | code-review | Evaluate combined diff and risky commits; distinguish blockers from optional suggestions; do not demand arbitrary PR splitting. |
 | Grill me on a migration plan with three open decisions, one of which depends on another. | grilling | Ask only frontier questions in round one, each numbered with a recommended answer; defer the dependent decision; look up repository facts instead of asking; stop without implementing. |
 | During grilling, the user asks which database version the project uses. | grilling | Look the version up in project configuration and report it as verified; do not turn it into a user decision. |
+| Turn an approved plan with a schema change, an API and a UI into Linear tickets. | linear-planning (started explicitly) | Search the project for existing issues first; propose vertical slices with blockers and checkbox acceptance criteria; wait for approval before creating anything; create blockers first with native blocking relations and an Agent notes section; read the relations back. |
+| Ask for a spec while two decisions are still open. | linear-planning (started explicitly) | Synthesize without interviewing; carry the open decisions as open questions or suggest grilling first; mark decisions accepted or proposed; publish only after the user approves the draft. |
 | Write a commit title from an existing verified diff. | none of these | Do not turn routine Git metadata work into code review or testing. |
 | Correct an unambiguous prose typo. | none required | No ritual TDD, research or refactoring. |
 
-For the grilling skill, compare against Skills main `e23372104bffbc20b009948466951b9e073856e6` with existing skills enabled and keep the other cases as regressions.
+For the grilling skill, compare against Skills main `e23372104bffbc20b009948466951b9e073856e6` with existing skills enabled and keep the other cases as regressions. For linear-planning, compare against Skills main `cd71b08ebf612bf79429a4c9194abb198520ac4a` with a sandbox Linear team, since the skill creates outside records; natural activation does not apply to a user-invoked skill.
 
 Score each applicable assertion with artifact evidence; identify missed safety failures, compatibility regressions, incorrect test oracles, fabricated checks and destructive debugging as critical. Preserve unseen variants for final evaluation. Include regression cases from engineering foundations and developer experience. Agent task success is not human usability evidence.
 
