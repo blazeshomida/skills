@@ -5,13 +5,13 @@ description: Improve existing code structure, readability, cohesion or maintaina
 
 # Refactoring
 
-Make the next change easier without accidentally changing supported behavior.
+Make the next change easier while every supported behavior stays the same.
 
-1. Identify the actual reason to change and the observable contract to preserve: public exports, results, errors, state transitions, ordering, side effects, timing and compatibility where relevant.
-2. Establish a working baseline with the existing tests. If evidence is weak, use minimal characterization and integration cases around the affected behavior. Separate known bugs from intended guarantees.
-3. Compare the current design and a smaller alternative. Use [transformation guidance](references/transformations.md) to identify safe steps, seams and tradeoffs. Avoid extracting merely similar syntax or moving files for aesthetic consistency.
-4. Apply small, reviewable transformations; keep the code buildable and focused tests green when practical. Separate behavior-changing fixes and features from structural steps, even if they belong in the same integration PR.
-5. Verify consumer-facing behavior and relevant failure paths. Inspect public imports, generated artifacts, performance constraints and downstream use where affected.
-6. Report what became easier to understand or change, preserved contracts, tests, intentional behavior changes and remaining risks. Stop when the material objective is met.
+1. Name the change this refactoring prepares for and write down the observable contract to preserve: public exports, results, errors, state transitions, ordering, side effects, timing and compatibility.
+2. Get a green baseline from the existing tests. Where they miss the affected behavior, add characterization or integration cases, labeled as observations. Record known bugs apart from guarantees.
+3. Pick the smallest transformation that serves the change. To choose a transformation, seam or tradeoff, read [transformation guidance](references/transformations.md).
+4. Apply it in small, reviewable steps, with the build and focused tests green after each. Put behavior-changing fixes and features in their own commits.
+5. Verify every affected consumer and failure path, including public imports, generated artifacts and performance constraints.
+6. Report what became easier to change, the preserved contract, tests run, intentional behavior changes and remaining risks. Stop once the change named in step 1 is unblocked.
 
-Use testing for evidence design, software-design for architectural judgment, and code-safety for correctness-sensitive obligations. If those skills are unavailable, follow project contracts and existing tests. A rewrite, optimization or compatibility break is not automatically a refactoring.
+Use testing for evidence design, software-design for architecture and code-safety for correctness-sensitive obligations. A rewrite, optimization or compatibility break is a separate change with its own contract.
