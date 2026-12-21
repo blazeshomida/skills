@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: Run a grilling session that records each settled domain term in the repository glossary and each hard-to-reverse decision as a decision record as it settles, with research-level decisions filed to Notion on approval. Started by the user.
+description: Grilling that records each settled domain term in the repository glossary and each hard-to-reverse decision as a decision record, with research-level decisions filed to Notion on approval. Started by the user.
 disable-model-invocation: true
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/grill-with-docs"

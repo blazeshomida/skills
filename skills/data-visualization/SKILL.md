@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Design or review charts, dashboards, analytical graphics and interactive data exploration; use for visual encodings, truthful scales, distributions, comparisons, uncertainty, time series and accessible data presentation. Not for generic styling or statistical analysis without a visualization task.
+description: Charts, dashboards and interactive data exploration, covering encodings, truthful scales, distributions, comparisons, uncertainty, time series and accessible presentation. Not for generic styling or statistics without a visualization.
 ---
 
 # Data visualization

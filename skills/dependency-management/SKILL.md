@@ -1,6 +1,6 @@
 ---
 name: dependency-management
-description: Select, add, audit, upgrade or remove software dependencies and toolchains; use for package versions, prerelease adoption, lockfiles, workspace catalogs, peer compatibility, overrides, install scripts and supply-chain risks. Not for routine implementation or publication of the project's own release.
+description: Add, upgrade, audit or remove dependencies and toolchains, covering versions, prereleases, lockfiles, workspace catalogs, peer compatibility, overrides, install scripts and supply-chain risk. Not for publishing the project's own release.
 ---
 
 # Dependency management

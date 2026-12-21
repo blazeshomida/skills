@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Improve existing code structure, readability, cohesion or maintainability while preserving observable behavior. Use for preparatory refactoring, legacy-code changes, extraction, simplification and reducing accidental complexity; not for unrequested rewrites or feature redesign.
+description: Restructure existing code for readability, cohesion or maintainability while preserving observable behavior, including preparatory refactoring, legacy code, extraction and simplification. Not for unrequested rewrites or feature redesign.
 ---
 
 # Refactoring

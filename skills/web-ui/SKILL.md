@@ -1,6 +1,6 @@
 ---
 name: web-ui
-description: Implement or prototype digital web interfaces using semantic HTML, CSS, responsive layout, Tailwind, shadcn/ui, Basecoat and suitable JavaScript or TypeScript. Use when translating visual and interaction intent into web components and layouts; not for product scope, backend choice or general language syntax alone.
+description: Build web interfaces with semantic HTML, CSS, responsive layout, Tailwind, shadcn/ui, Basecoat and JavaScript or TypeScript. Use when turning visual and interaction intent into components and layouts; not product scope or backend choice.
 ---
 
 # Web UI

@@ -1,6 +1,6 @@
 ---
 name: git-worktree
-description: Create, inspect, isolate, coordinate or safely clean up Git linked worktrees and topic branches. Use for parallel branch development, dirty checkouts, branch collisions, rebasing and verified post-merge cleanup; not for ordinary file edits or release publication.
+description: Git linked worktrees and topic branches, covering parallel branch work, dirty checkouts, branch collisions, rebasing and verified cleanup after a merge. Use when creating, coordinating or cleaning up worktrees or branches.
 ---
 
 # Git worktree

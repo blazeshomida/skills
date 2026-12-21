@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review digital product designs, screenshots, prototypes or implemented interfaces for task usability, visual consistency, interaction quality, accessibility and fidelity to requirements. Use for evidence-based design critique or visual/interaction QA, not software-only code review or a request to redesign without review.
+description: Review designs, screenshots, prototypes or built interfaces for usability, visual consistency, interaction quality, accessibility and fidelity to requirements. Use for evidence-based critique or visual and interaction QA; not code review or redesign.
 ---
 
 # Design review

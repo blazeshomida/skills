@@ -1,6 +1,6 @@
 ---
 name: python
-description: Implement or review Python library and application code involving idiomatic APIs, precise typing, runtime validation, modules, dataclasses, state, exceptions, iteration and resource lifetimes. Use for Python-specific decisions, not generic tooling setup, numerical research methodology or documentation-only edits.
+description: Python library and application code, covering idiomatic APIs, precise typing, runtime validation, modules, dataclasses, state, exceptions, iteration and resource lifetimes. Use for Python-specific decisions; not tooling setup or research methodology.
 ---
 
 # Python

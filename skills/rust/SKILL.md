@@ -1,6 +1,6 @@
 ---
 name: rust
-description: Implement or review Rust code involving ownership, borrowing, lifetimes, traits, conversions, enums, iterator contracts, Result and Option, module visibility, unsafe code and FFI. Use for Rust-specific interface and correctness decisions rather than routine prose or generic project setup.
+description: Rust code, covering ownership, borrowing, lifetimes, traits, conversions, enums, iterator contracts, Result and Option, module visibility, unsafe code and FFI. Use for Rust-specific interface and correctness decisions.
 ---
 
 # Rust

@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Interview the user about a plan, design, decision or idea until every open branch is resolved, asking each round's answerable questions with a recommended answer. Use when the user asks to be grilled, wants a plan stress-tested, or wants decisions aligned before building; not for facts the agent can look up itself or for carrying out the plan.
+description: Interview the user about a plan, design or idea, one round at a time with a recommended answer per question, until every open decision is settled. Use when asked to grill, stress-test a plan or align decisions before building.
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling"
   upstream-license: "MIT, Copyright (c) 2026 Matt Pocock"

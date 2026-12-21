@@ -1,6 +1,6 @@
 ---
 name: accessibility
-description: Design, implement, audit or remediate accessible digital interfaces, including WCAG 2.2, semantic HTML, keyboard navigation, focus, contrast, assistive technology, touch targets, reflow and reduced motion. Use when accessibility requirements or barriers are material; not as a claim that a component library guarantees compliance.
+description: Accessible digital interfaces, covering WCAG 2.2, semantic HTML, keyboard and focus, contrast, assistive technology, touch targets, reflow and reduced motion. Use when designing, building or auditing for accessibility requirements or barriers.
 ---
 
 # Accessibility

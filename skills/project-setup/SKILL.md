@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Initialize, adapt or audit software project structure, runtime and tooling choices, repository configuration, development commands, generated-file ownership and AGENTS.md instructions. Use for project setup and infrastructure decisions, not routine coding, visual styling, dependency upgrades alone or release execution.
+description: Project structure and tooling, covering runtime choice, repository configuration, development commands, generated-file ownership and AGENTS.md. Use when starting, adapting or auditing a project; not routine coding, dependency upgrades or releases.
 ---
 
 # Project setup

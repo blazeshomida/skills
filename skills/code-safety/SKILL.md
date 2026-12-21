@@ -1,6 +1,6 @@
 ---
 name: code-safety
-description: Design or review correctness-sensitive code, type-system failures, runtime validation boundaries, unchecked operations, invariants, failure handling, and state transitions. Use when fixing unsafe casts, modeling invalid states, parsing untrusted data, or reviewing failure guarantees; not merely for routine formatting.
+description: Correctness-sensitive code, covering unsafe casts, type-system failures, validation of untrusted data, invariants, invalid states, unchecked operations, failure handling and state transitions. Use when designing or reviewing failure guarantees.
 ---
 
 # Code safety

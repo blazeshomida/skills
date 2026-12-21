@@ -1,6 +1,6 @@
 ---
 name: skill-development
-description: Develop, revise, evaluate, or maintain reusable Agent Skills. Use when asked to create a skill, turn domain expertise into agent instructions, improve skill activation or behavior, audit a skill collection, or establish skill evaluation and release criteria.
+description: Create, revise, evaluate or maintain Agent Skills. Use when turning expertise into agent instructions, improving a skill's activation or behavior, auditing a skill collection, or setting evaluation and release criteria.
 ---
 
 # Skill development

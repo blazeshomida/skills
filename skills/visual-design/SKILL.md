@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: Design visual hierarchy, composition, typography, spacing, density, color, semantic tokens, component appearance and responsive visual systems for digital interfaces. Use for visual direction, mockups, theme work and visual refinement; independent of framework and not for product scope or interaction mechanics alone.
+description: Visual design for digital interfaces, covering hierarchy, composition, typography, spacing, density, color, semantic tokens, component appearance and responsive systems. Use for visual direction, mockups, themes and refinement; not product scope or interaction.
 ---
 
 # Visual design

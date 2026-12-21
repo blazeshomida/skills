@@ -1,6 +1,6 @@
 ---
 name: ci-cd
-description: Design, configure, review or troubleshoot CI/CD pipelines, automated checks, build and test jobs, caches, artifact provenance, workflow permissions and deployment gates. Use for automation and reproducible verification decisions, not ordinary test authoring or actual release execution alone.
+description: CI/CD pipelines, covering automated checks, build and test jobs, caches, artifact provenance, workflow permissions and deployment gates. Use when designing, reviewing or fixing automation; not for writing tests or publishing a release.
 ---
 
 # CI/CD

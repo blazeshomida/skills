@@ -1,6 +1,6 @@
 ---
 name: javascript
-description: Implement or review JavaScript runtime behavior in JS and TypeScript projects, including module boundaries, functions, promises, concurrency, errors, absence, collections, iteration, mutation and runtime compatibility. Use for language-specific decisions rather than purely type-level, framework, visual or tooling tasks.
+description: JavaScript runtime behavior in JS and TS projects, covering modules, functions, promises, concurrency, errors, absence, collections, iteration, mutation and runtime compatibility. Not for type-level, framework, visual or tooling work.
 ---
 
 # JavaScript

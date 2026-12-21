@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Investigate software defects, unexpected results, intermittent failures, regressions and performance anomalies. Use for reproducing failures, tracing causal conditions, isolating changes and verifying a diagnosis; not for speculative rewrites or routine test execution without a failure.
+description: Investigate defects, unexpected results, intermittent failures, regressions and performance anomalies by reproducing, tracing causes, isolating changes and verifying the diagnosis. Use when something fails and the cause is unknown.
 metadata:
   adapted-from: "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs"
   upstream-license: "MIT, Copyright (c) 2026 Matt Pocock"

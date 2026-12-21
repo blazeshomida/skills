@@ -1,6 +1,6 @@
 ---
 name: product-design
-description: Define or revise digital product scope, user needs, workflows, information architecture, navigation, feature prioritization and product requirements. Use for deciding what should exist and where, before implementation; not for isolated styling, software architecture or code-only changes.
+description: Product scope, covering user needs, workflows, information architecture, navigation, feature priority and requirements. Use when deciding what should exist and where, before implementation; not styling, architecture or code-only changes.
 ---
 
 # Product design

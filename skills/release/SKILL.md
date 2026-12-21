@@ -1,6 +1,6 @@
 ---
 name: release
-description: Classify version impact, plan or verify a software release, manage Changesets or commit-driven release workflows, changelogs, prereleases, tags and artifact consistency. Use for actual compatibility and publishing decisions, not ordinary commit drafting or unrelated CI work.
+description: Software releases, covering version impact, Changesets or commit-driven workflows, changelogs, prereleases, tags and artifact consistency. Use when planning, verifying or publishing a release; not commit drafting or unrelated CI.
 ---
 
 # Release

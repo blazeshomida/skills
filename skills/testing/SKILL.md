@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Design, write, audit or run software tests; use for test-driven development, regression and characterization tests, test strategy, coverage gaps, property-based tests and verification of behavior changes. Not for merely reporting an already verified status or editing prose.
+description: Software tests, covering test-driven development, regression and characterization tests, test strategy, coverage gaps and property-based tests. Use when designing, writing, auditing or running tests that verify behavior changes.
 ---
 
 # Testing
