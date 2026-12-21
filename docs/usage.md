@@ -1,6 +1,6 @@
 # Use the skills
 
-The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 28 by default.
+The catalog is a single source of reusable guidance. Select relevant skills for the task; do not load all 29 by default.
 
 ## Consumption modes
 
@@ -19,12 +19,14 @@ When adopting the skills in a project, keep local commands, constraints, safety 
 | Area | Skills |
 | --- | --- |
 | Meta | [skill-development](../skills/skill-development/SKILL.md) |
-| Planning | [grilling](../skills/grilling/SKILL.md) |
+| Planning | [grilling](../skills/grilling/SKILL.md), [linear-planning](../skills/linear-planning/SKILL.md) (user-invoked) |
 | Engineering | [software-design](../skills/software-design/SKILL.md), [code-safety](../skills/code-safety/SKILL.md), [code-documentation](../skills/code-documentation/SKILL.md), [testing](../skills/testing/SKILL.md), [refactoring](../skills/refactoring/SKILL.md), [debugging](../skills/debugging/SKILL.md), [code-review](../skills/code-review/SKILL.md) |
 | Languages | [javascript](../skills/javascript/SKILL.md), [typescript](../skills/typescript/SKILL.md), [python](../skills/python/SKILL.md), [rust](../skills/rust/SKILL.md) |
 | Git and release | [git-commit](../skills/git-commit/SKILL.md), [git-worktree](../skills/git-worktree/SKILL.md), [pull-request](../skills/pull-request/SKILL.md), [release](../skills/release/SKILL.md) |
 | Infrastructure | [project-setup](../skills/project-setup/SKILL.md), [dependency-management](../skills/dependency-management/SKILL.md), [ci-cd](../skills/ci-cd/SKILL.md) |
 | Design | [digital-product-design](../skills/digital-product-design/SKILL.md), [product-design](../skills/product-design/SKILL.md), [visual-design](../skills/visual-design/SKILL.md), [interaction-design](../skills/interaction-design/SKILL.md), [accessibility](../skills/accessibility/SKILL.md), [web-ui](../skills/web-ui/SKILL.md), [design-review](../skills/design-review/SKILL.md), [data-visualization](../skills/data-visualization/SKILL.md) |
+
+User-invoked skills set Claude Code's `disable-model-invocation: true`: Claude Code keeps their descriptions out of context and runs them only when started by name, such as `/linear-planning`. Other hosts may ignore the field; read the entrypoint directly there.
 
 ## Optional native installation
 

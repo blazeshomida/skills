@@ -12,6 +12,7 @@ Adapted in:
 
 - `skills/grilling/SKILL.md`, from `skills/productivity/grilling/SKILL.md`
 - `skills/software-design/references/domain-model.md`, from `skills/engineering/domain-modeling/` (`SKILL.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`)
+- `skills/linear-planning/` (`SKILL.md`, `references/spec.md`, `references/tickets.md`), from `skills/engineering/to-spec/SKILL.md` and `skills/engineering/to-tickets/SKILL.md`
 
 ```text
 MIT License
